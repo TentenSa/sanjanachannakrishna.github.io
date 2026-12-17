@@ -291,6 +291,50 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 </section>
 
 <style>
+#recent{background:#0d1b2e;color:#dbe6f5}
+#recent h2{color:#fff}
+#recent .lede{color:#9fb1c8}
+#recent .hash,#recent .hash b{color:#9fb1c8}
+.iss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.iss article{border:1px solid #223450;border-radius:10px;padding:18px 18px 16px;background:#11223a;display:flex;flex-direction:column;gap:10px}
+.iss .st2{align-self:flex-start;font:500 13px 'IBM Plex Mono',monospace;color:#fff;border:1px solid #7fb0ff;border-radius:999px;padding:2px 10px}
+.iss h3{font-size:22px;color:#fff}
+.iss dl{margin:0;display:grid;gap:8px}
+.iss dt{font:500 13px 'IBM Plex Mono',monospace;color:#ff9a9c}
+.iss dd{margin:0;font-size:15px}
+.more{margin:22px 0 0;color:#9fb1c8;font-size:15px}
+@media(max-width:900px){.iss{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="recent" class="band" data-measure>
+  <div class="in">
+    <h2>Recently unblocked</h2>
+    <p class="lede">A few from the last months. Problems like these come up across seven programmes every release, and most never make it past the team chat.</p>
+    <div class="iss">
+      <article>
+        <span class="st2">resolved · shipped</span>
+        <h3>The new boot package no longer fit its slot</h3>
+        <dl>
+          <dt>symptom</dt><dd>An upgraded boot control package needed about 80 KB against a 64 KB allocation, across 12 device variants.</dd>
+          <dt>call</dt><dd>Moved to 96 KB rather than cut code. Boot areas align to the flash layout, and resizing later shifts everything placed above them.</dd>
+          <dt>outcome</dt><dd>A five-phase roadmap, ten-item risk matrix and nine-scenario test plan; a boot halt found in integration fixed; released to production.</dd>
+        </dl>
+      </article>
+      <article>
+        <span class="st2">resolved</span>
+        <h3>The calibration tool rejected the software</h3>
+        <dl>
+          <dt>symptom</dt><dd>A calibration data checksum failure that only showed up after release.</dd>
+          <dt>root cause</dt><dd>Stale A2L generation scripts wrote the wrong EPK address, so the check that the A2L belongs to the software in the ECU failed.</dd>
+          <dt>outcome</dt><dd>EPK address configuration corrected, and A2L to image consistency now checked as part of integration.</dd>
+        </dl>
+      </article>
+    </div>
+    <p class="more">Alongside these: NVM architecture for seven OEM programmes, security management on three, and the start-up, update and linker work above.</p>
+    <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
+  </div>
+</section>
+
+<style>
 #contact{background:var(--bp);color:#fff}
 #contact .lede{color:rgba(255,255,255,.82)}
 .cl{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
