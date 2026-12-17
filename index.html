@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Channakrishna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bp:#133c72;--bp2:#0e2f5c;--paper:light-dark(#ffffff,#0b1523);--tint:light-dark(#eef3f9,#101e31);--ink:light-dark(#0f1a2a,#e7edf6);--mute:light-dark(#4b5b72,#9fb1c8);--line:light-dark(#d3dce8,#223450);--red:#e5383b;--wire:rgba(255,255,255,.82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+code,.m{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin:12px 0 0}
+.hash{display:inline-flex;gap:8px;align-items:center;font:13px 'IBM Plex Mono',monospace;color:var(--mute);margin-top:14px}
+.hash b{font-weight:500;color:var(--ink)}
+.hash i{font-style:normal;color:var(--red)}
+button{font:600 15px 'IBM Plex Sans',sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.solid{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:var(--bp2);color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
+nav .in{display:flex;align-items:center;gap:20px;height:60px;padding:0 max(5vw,16px);max-width:none}
+nav strong{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:19px;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px;opacity:.85}
+nav .scroll a:hover{background:rgba(255,255,255,.1);opacity:1}
+nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
+@media(max-width:760px){nav .meas{display:none}}
+</style>
+<nav><div class="in">
+  <strong>Sanjana Channakrishna</strong>
+  <div class="scroll">
+    <a href="#boot">Boot</a><a href="#own">At a glance</a><a href="#linker">Linker</a><a href="#startup">Start-up</a><a href="#fota">Update</a><a href="#recent">Recent</a><a href="#tara">TARA</a><a href="#regs">Regulations</a><a href="#builds">Public builds</a><a href="#log">Career</a><a href="#contact">Contact</a>
+  </div>
+  <span class="meas" id="meas">measuring page…</span>
+</div></nav>
+
+<style>
+#boot{background:radial-gradient(circle at 70% 30%,#1a4a86,transparent 60%),var(--bp);color:#fff;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(circle at 72% 35%,#1d4f8e,var(--bp) 62%);
+  background-size:24px 24px,24px 24px,100% 100%}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero .role{font-size:clamp(17px,1.8vw,20px);margin:16px 0 0;max-width:34ch;color:rgba(255,255,255,.9)}
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+.kf b{display:block;font:700 clamp(30px,3.4vw,42px)/1 'IBM Plex Sans Condensed',sans-serif}
+.kf span{font-size:14px;color:rgba(255,255,255,.78);display:block;margin-top:6px}
+.chip svg{width:100%;height:auto;display:block}
+.blk rect{fill:rgba(255,255,255,.05);stroke:var(--wire);stroke-width:1.2;transition:fill .35s,stroke .35s}
+.blk text{fill:#fff;font:600 13px 'IBM Plex Sans',sans-serif}
+.blk .s{font:400 10.5px 'IBM Plex Mono',monospace;fill:rgba(255,255,255,.7)}
+.blk.done rect{fill:rgba(255,255,255,.16)}
+.blk.on rect{fill:var(--red);stroke:#fff}
+.blk.on .s{fill:#fff}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.ctl button{color:#fff}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:14.5px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:7px 10px;border-radius:6px;color:rgba(255,255,255,.62);transition:background .3s,color .3s}
+.steps li .n{font:500 13px 'IBM Plex Mono',monospace}
+.steps li.done{color:rgba(255,255,255,.9)}
+.steps li.on{background:rgba(255,255,255,.12);color:#fff}
+.steps li.on .n{color:#ff8a8c}
+.steps .me{display:block;margin-top:4px;padding-left:10px;border-left:2px solid #ff8a8c;font-size:13.5px;color:rgba(255,255,255,.72)}
+.steps li.on .me{color:#fff}
+#boot .hash,#boot .hash b{color:rgba(255,255,255,.85)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="boot" class="band" data-measure>
+  <div class="in hero">
+    <div>
+      <h1>Sanjana Channakrishna</h1>
+      <p class="role">Lead Software Engineer and ISO/SAE 21434 Project Security Manager. I build the memory and security layers that decide whether an ECU starts, stays trusted and keeps its data.</p>
+      <div class="kf">
+        <div><b>7</b><span>concurrent OEM programmes on one NVM architecture</span></div>
+        <div><b>1M+</b><span>vehicles running software I shipped</span></div>
+        <div><b>6</b><span>OEM type-approval gates passed as Project Security Manager on 3 programmes</span></div>
+      </div>
+      <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
+    </div>
+    <div class="chip">
+      <svg viewBox="0 0 600 420" role="img" aria-label="Diagram of an AURIX TC3xx style microcontroller showing the blocks involved in secure boot">
+        <rect x="20" y="20" width="560" height="380" rx="14" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>
+        <g id="pins" stroke="rgba(255,255,255,.45)" stroke-width="2"></g>
+        <rect x="60" y="55" width="480" height="310" rx="6" fill="rgba(4,18,40,.35)" stroke="var(--wire)" stroke-width="1.5"/>
+        <text x="72" y="388" fill="rgba(255,255,255,.65)" font-family="IBM Plex Mono,monospace" font-size="11">AURIX TC3xx class MCU, simplified</text>
+        <g id="blocks"></g>
+        <path id="trace" d="" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="6 6" opacity="0"/>
+      </svg>
+      <div class="ctl">
+        <button class="solid" id="play">Run secure boot</button>
+        <button id="stepb">Step</button>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--bp);color:#fff}
+#contact .lede{color:rgba(255,255,255,.82)}
+.cl{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.cl a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid #fff;text-decoration:none;font-weight:600}
+.cl a.solid{background:#fff;color:var(--bp)}
+#contact .hash,#contact .hash b{color:rgba(255,255,255,.85)}
+footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top:48px}
+</style>
+<section id="contact" class="band" data-measure>
+  <div class="in">
+    <h2>Talk shop</h2>
+    <p class="lede">Happy to compare notes on AUTOSAR memory stacks, AURIX linker layouts, TARA practice or reverse engineering of embedded builds.</p>
+    <div class="cl">
+      <a class="solid" href="https://github.com/TentenSa">GitHub</a>
+      <a href="https://www.linkedin.com/in/sanjanachannakrishna">LinkedIn</a>
+    </div>
+    <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
+    <footer>Every section on this page was hashed in your browser with SHA-256 when it loaded. Change a word in the source and its digest changes.<br>© 2026 Sanjana Channakrishna. All rights reserved.</footer>
+  </div>
+</section>
+
+<script>
+{
+/* ---------- chip ---------- */
+const B=[
+ ['rom',80,75,90,50,'Boot ROM','SSW'],
+ ['cpu0',185,75,105,50,'CPU0','TriCore'],
+ ['cpu1',300,75,105,50,'CPU1','TriCore'],
+ ['cpu2',415,75,105,50,'CPU2','TriCore'],
+ ['sri',80,140,440,24,'SRI crossbar',''],
+ ['pf0',80,180,140,84,'PFLASH0','application'],
+ ['pf1',230,180,140,84,'PFLASH1','update bank'],
+ ['hsm',380,180,140,84,'HSM','secure boot, keys'],
+ ['df',80,278,140,70,'DFLASH','UCB, BMHD, NvM'],
+ ['lmu',230,278,140,70,'LMU RAM','shared data'],
+ ['per',380,278,140,70,'MCAN, QSPI, ADC','peripherals']
+];
+const cx={};
+document.getElementById('blocks').innerHTML=B.map(([id,x,y,w,h,t,s])=>{
+  cx[id]=[x+w/2,y+h/2];
+  const ty=s?y+h/2-3:y+h/2+5;
+  return `<g class="blk" id="b-${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><text x="${x+10}" y="${ty}">${t}</text>${s?`<text class="s" x="${x+10}" y="${ty+16}">${s}</text>`:''}</g>`;
+}).join('');
+let p='';
+for(let i=0;i<14;i++){const x=60+i*36;p+=`<line x1="${x}" y1="8" x2="${x}" y2="20"/><line x1="${x}" y1="400" x2="${x}" y2="412"/>`;}
+for(let i=0;i<10;i++){const y=50+i*35;p+=`<line x1="8" y1="${y}" x2="20" y2="${y}"/><line x1="580" y1="${y}" x2="592" y2="${y}"/>`;}
+document.getElementById('pins').innerHTML=p;
+
+const S=[
+ [['rom','cpu0'],'Power-on reset. The boot firmware in ROM (SSW) runs on CPU0; CPU1 and CPU2 stay halted.'],
+ [['df'],'SSW reads the Boot Mode Headers in the DFLASH configuration sectors to find a valid start address.'],
+ [['hsm','pf0'],'The HSM starts first and checks the application with a CMAC against a stored reference, using a key that never leaves it. The full signature was checked once, when the image was flashed.'],
+ [['hsm','pf1'],'Anti-rollback: the image version must not be older than the stored minimum, on both the flashing and the update path.'],
+ [['cpu0','lmu'],'CPU0 runs startup code: stacks, context save areas and RAM initialisation, then C init.'],
+ [['cpu1','cpu2'],'CPU0 releases CPU1 and CPU2; each core initialises its own memory partitions.'],
+ [['df','lmu'],'AUTOSAR comes up. NvM restores persisted data from emulated EEPROM in DFLASH. The ECU is now running trusted code with its own memory.']
+];
+const ol=document.getElementById('steps');
+ol.innerHTML=S.map((s,i)=>`<li><span class="n">${i+1}</span><span>${s[1]}</span></li>`).join('');
+const lis=[...ol.children], tr=document.getElementById('trace');
+let k=-1, timer=null;
+function show(n){
+  k=n;
+  document.querySelectorAll('.blk').forEach(g=>g.classList.remove('on','done'));
+  for(let i=0;i<=n;i++)S[i][0].forEach(id=>document.getElementById('b-'+id).classList.add(i===n?'on':'done'));
+  S[n][0].forEach(id=>{const g=document.getElementById('b-'+id);g.classList.remove('done');g.classList.add('on');});
+  lis.forEach((l,i)=>{l.className=i<n?'done':i===n?'on':'';});
+  const pts=S[n][0].map(id=>cx[id]);
+  if(pts.length>1){tr.setAttribute('d','M'+pts.map(q=>q.join(' ')).join(' L'));tr.setAttribute('opacity','1');}
+  else tr.setAttribute('opacity','0');
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(){
+  clearInterval(timer);show(0);
+  timer=setInterval(()=>{if(k>=S.length-1){clearInterval(timer);return;}show(k+1);},1500);
+}
+document.getElementById('play').onclick=play;
+document.getElementById('stepb').onclick=()=>{clearInterval(timer);show(k>=S.length-1?0:k+1);};
+reduce?show(S.length-1):setTimeout(play,600);
+
+/* ---------- measured boot: SHA-256 of each section's text ---------- */
+const secs=[...document.querySelectorAll('[data-measure]')];
+const meas=document.getElementById('meas');
+async function measure(){
+  if(!(crypto&&crypto.subtle)){meas.textContent='hashing unavailable';return;}
+  let ok=0;
+  for(const s of secs){
+    const c=s.cloneNode(true);
+    c.querySelectorAll('.hash,script,style,#lstat,#rv,#rt').forEach(n=>n.remove());
+    const txt=c.textContent.replace(/\s+/g,' ').trim();
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));
+    const hx=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    const h=s.querySelector('[data-h]'), o=s.querySelector('[data-ok]');
+    if(h){h.textContent=hx.slice(0,12)+'…'+hx.slice(-6);h.title=hx;}
+    if(o)o.textContent='measured';
+    ok++;meas.textContent=`measured ${ok}/${secs.length} sections`;
+  }
+}
+measure().catch(()=>{meas.textContent='hashing unavailable';});
+}
+</script>
+</body>
+</html>
