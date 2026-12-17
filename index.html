@@ -395,6 +395,30 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 </section>
 
 <style>
+#regs{background:var(--tint)}
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:28px}
+.rg div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rg b{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:19px}
+.rg span{color:var(--mute);font-size:15px}
+.rg em{display:block;font-style:normal;font-size:13px;color:var(--red);font-weight:600}
+.ev{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;margin:24px 0 0;padding:16px 18px;background:var(--paper);border-left:3px solid var(--red)}
+.ev b{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:19px}
+.ev span{font-size:15px}
+@media(max-width:860px){.rg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.ev{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:460px){.rg div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="regs" class="band" data-measure>
+  <div class="in">
+    <h2>Regulations I turn into requirements</h2>
+    <p class="lede">For powertrain control products I read each market's rules for relevance, turn what applies into requirements a project team can implement, and work them through with the central security team and legal.</p>
+    <div class="rg" id="rg"></div>
+    <p class="ev"><b>Evidence behind it</b><span>MISRA C:2012 with deviation records, Axivion static analysis, Cantata unit tests with MC/DC coverage, and ASPICE SWE.2 and SWE.3 work products on three programmes.</span></p>
+    <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
+  </div>
+</section>
+
+<style>
 #contact{background:var(--bp);color:#fff}
 #contact .lede{color:rgba(255,255,255,.82)}
 .cl{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -634,6 +658,19 @@ function tset(after){
   document.getElementById('rt').textContent=`· impact major, feasibility ${fea[c].toLowerCase()}`;
 }
 tb.onclick=()=>tset(false);ta.onclick=()=>tset(true);tset(false);
+
+/* ---------- regulations ---------- */
+const G=[
+ ['UNECE R155','Cybersecurity management system for vehicle type approval','EU, Japan, Korea and more'],
+ ['UNECE R156','Software update management system','EU, Japan, Korea and more'],
+ ['ISO/SAE 21434','Cybersecurity engineering across the vehicle lifecycle','Process standard'],
+ ['ISO 26262','Functional safety; my memory and security software ships at ASIL D','Process standard'],
+ ['AIS 189 / AIS 190','India\u2019s counterparts to R155 and R156','India'],
+ ['GB 44495 / GB 44496','Vehicle cybersecurity and software update requirements','China'],
+ ['UK PSTI','Security requirements for connectable products','United Kingdom'],
+ ['EU AI Act, CRA','Assessed for connected vehicle categories M and N, down to feature requirements','European Union']
+];
+document.getElementById('rg').innerHTML=G.map(([a,b,c])=>`<div><b>${a}</b><span><em>${c}</em>${b}</span></div>`).join('');
 
 /* ---------- measured boot: SHA-256 of each section's text ---------- */
 const secs=[...document.querySelectorAll('[data-measure]')];
