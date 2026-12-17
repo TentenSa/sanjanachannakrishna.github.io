@@ -419,6 +419,80 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 </section>
 
 <style>
+.rp{margin-top:28px;border-top:2px solid var(--ink)}
+.rp article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-bottom:1px solid var(--line)}
+.rp h3{font-size:clamp(28px,3vw,38px)}
+.rp h3 a{text-decoration:none}
+.rp h3 a:hover{text-decoration:underline;text-decoration-color:var(--red)}
+.rp .what{color:var(--mute);margin:8px 0 0;font-size:15px}
+.rp ul{margin:0;padding-left:18px;font-size:15px}
+.rp li{margin-bottom:4px}
+.st{display:flex;flex-direction:column;gap:6px}
+.st span{font:500 13px 'IBM Plex Mono',monospace;padding:6px 10px;border-radius:6px;border:1px solid var(--line)}
+.st span b{font-weight:600}
+.st .u b{color:var(--mute)}.st .x b{color:var(--red)}
+.gh{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,40px);background:#0d1b2e;color:#dbe6f5;border-radius:10px;padding:22px 24px}
+.gh h4{margin:0 0 8px;font:700 21px 'IBM Plex Sans Condensed',sans-serif;color:#fff}
+.gh p{margin:0;font-size:15px;max-width:62ch}
+.gh .note{color:#7f93ad;margin-top:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops code{font:600 14px 'IBM Plex Mono',monospace;padding:7px 11px;border-radius:6px;border:1.5px solid var(--red);color:#fff;background:rgba(229,56,59,.22)}
+.ops code.part{border-style:dashed;border-color:#ffc078;background:rgba(255,192,120,.12)}
+.lg{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#9fb1c8}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--red);background:rgba(229,56,59,.22)}
+.lg i.part{border:1.5px dashed #ffc078;background:rgba(255,192,120,.12)}
+@media(max-width:860px){.rp article,.gh{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="builds" class="band" data-measure>
+  <div class="in">
+    <h2>Public builds, made on my own time</h2>
+    <p class="lede">Built only from public specifications and synthetic or open data. No employer or customer material is in any of them.</p>
+    <div class="rp">
+      <article>
+        <div><h3><a href="https://github.com/TentenSa/ECUForge">ECUForge</a></h3><p class="what">An evidence-first reverse engineering framework for AURIX and AUTOSAR builds.</p></div>
+        <ul>
+          <li>Recovers memory layout and TriCore structure from a build</li>
+          <li>Correlates MAP symbols and A2L calibration data with what it finds</li>
+          <li>Reads HighTec / GNU LD and TASKING outputs</li>
+          <li>Exports one way into Ghidra, which keeps disassembly; ECUForge keeps the evidence</li>
+        </ul>
+        <div class="st"><span><b>observed</b> read directly from an artifact</span><span><b>derived</b> computed from observed facts</span><span><b>inferred</b> likely, not yet proven</span><span class="u"><b>unknown</b> never guessed into a value</span><span class="x"><b>conflict</b> sources disagree, both kept</span></div>
+        <div class="gh">
+          <div>
+            <h4>Found while building the Ghidra bridge</h4>
+            <p>Ghidra 12.3's TriCore processor module stops at the TC29x generation. Instructions that TC3xx devices add are missing from its SLEIGH specification, so any function that uses them decompiles with gaps. ECUForge reports that gap in its output rather than hiding it.</p>
+            <p class="note">Found by reading Ghidra's open-source processor specification and checking it against the open TriCore assembler.</p>
+          </div>
+          <div>
+            <div class="ops" id="ops"></div>
+            <div class="lg"><span><i class="miss"></i>not in Ghidra 12.3</span><span><i class="part"></i>decodes, no real semantics</span></div>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div><h3><a href="https://github.com/TentenSa/MapProof">MapProof</a></h3><p class="what">Memory layout lessons for AURIX and AUTOSAR, where every claim has to cite a public source.</p></div>
+        <ul>
+          <li>Lessons on section routing, stacks, CSA and multi-core RAM init</li>
+          <li>A citation test fails the build if a lesson makes an unsourced claim</li>
+          <li>Structured so engineers and AI agents can both navigate it</li>
+        </ul>
+        <div class="st"><span><b>rule</b> no claim without a public reference</span></div>
+      </article>
+      <article>
+        <div><h3><a href="https://github.com/TentenSa/Transmission-Visuals">Transmission Visuals</a></h3><p class="what">Interactive 3D pages that explain what a transmission control unit does.</p></div>
+        <ul>
+          <li>What a TCU controls, explained visually</li>
+          <li>AT, CVT, AMT and DCT compared side by side</li>
+          <li>Live on GitHub Pages, MIT licensed</li>
+        </ul>
+        <div class="st"><span><b>audience</b> anyone new to powertrain</span></div>
+      </article>
+    </div>
+    <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
+  </div>
+</section>
+
+<style>
 #contact{background:var(--bp);color:#fff}
 #contact .lede{color:rgba(255,255,255,.82)}
 .cl{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -658,6 +732,9 @@ function tset(after){
   document.getElementById('rt').textContent=`· impact major, feasibility ${fea[c].toLowerCase()}`;
 }
 tb.onclick=()=>tset(false);ta.onclick=()=>tset(true);tset(false);
+
+/* ---------- Ghidra TC3xx gap ---------- */
+document.getElementById('ops').innerHTML=['CRCN','SHUFFLE','POPCNT.W','CRC32L.W','CRC32.B','FTOHP','HPTOF'].map(o=>`<code>${o}</code>`).join('')+'<code class="part">CRC32</code>';
 
 /* ---------- regulations ---------- */
 const G=[
