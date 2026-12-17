@@ -221,6 +221,76 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 </section>
 
 <style>
+#fota{background:var(--tint)}
+.fw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);margin-top:28px;align-items:start}
+.sc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.sc button{color:var(--ink)}
+.sc button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bk{border:2px solid var(--line);border-radius:10px;padding:14px;background:var(--paper);transition:border-color .3s}
+.bk.act{border-color:var(--bp)}
+:root[data-theme=dark] .bk.act{border-color:#8fb6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bk.act{border-color:#8fb6ff}}
+.bk h3{font-size:20px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.bk h3 small{font:500 13px 'IBM Plex Mono',monospace;color:var(--mute)}
+.bk.act h3 small{color:var(--red)}
+.fl{height:34px;margin-top:12px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--tint) 0 10px,transparent 10px 12px);border:1px solid var(--line);position:relative;overflow:hidden}
+.fl i{position:absolute;inset:0 auto 0 0;background:var(--bp);transition:width .5s}
+.fl span{position:absolute;inset:0;display:flex;align-items:center;padding:0 10px;font:600 14px 'IBM Plex Mono',monospace;color:#fff;mix-blend-mode:normal}
+.fl.bad i{background:var(--red)}
+.mk{margin-top:10px;font:500 13px 'IBM Plex Mono',monospace;display:flex;gap:8px;align-items:center}
+.mk b{padding:2px 8px;border-radius:4px;border:1px dashed var(--mute);color:var(--mute);font-weight:500}
+.mk b.on{border-style:solid;border-color:var(--bp);background:var(--bp);color:#fff}
+.mk b.no{border-style:solid;border-color:var(--red);color:var(--red)}
+.minv{margin-top:14px;font:500 14px 'IBM Plex Mono',monospace;color:var(--mute)}
+.minv b{color:var(--ink)}
+.fmsg{margin-top:14px;padding:12px 14px;border-left:3px solid var(--bp);background:var(--paper);min-height:52px}
+.fmsg.err{border-color:var(--red)}
+.fs{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:15px}
+.fs li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 10px;border-radius:6px;color:var(--mute)}
+.fs li.done{color:var(--ink)}
+.fs li.on{background:var(--paper);color:var(--ink);font-weight:600}
+.fs li.x{background:var(--paper);color:var(--red);font-weight:600}
+.fs .n{font:500 13px 'IBM Plex Mono',monospace}
+@media(max-width:860px){.fw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.banks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="fota" class="band" data-measure>
+  <div class="in">
+    <h2>Updating without ever losing working software</h2>
+    <p class="lede">An over-the-air update writes new software into a second flash bank while the car runs on the first. The rule that makes it safe: the ECU never switches to a bank it has not verified, and the validity marker is written last, so an interrupted update always leaves the old software in charge.</p>
+    <div class="fw">
+      <div>
+        <div class="sc">
+          <button id="f-ok" aria-pressed="true">Normal update</button>
+          <button id="f-cut" aria-pressed="false">Power lost mid-write</button>
+          <button id="f-old" aria-pressed="false">Older image offered</button>
+        </div>
+        <div class="banks">
+          <div class="bk" id="bkA"><h3>Bank A <small id="sA"></small></h3><div class="fl" id="flA"><i></i><span></span></div><div class="mk">validity marker <b id="mA"></b></div></div>
+          <div class="bk" id="bkB"><h3>Bank B <small id="sB"></small></h3><div class="fl" id="flB"><i></i><span></span></div><div class="mk">validity marker <b id="mB"></b></div></div>
+        </div>
+        <div class="minv">stored minimum version <b id="minv">v4</b></div>
+        <div class="fmsg" id="fmsg"></div>
+      </div>
+      <div>
+        <ol class="fs" id="fs">
+          <li><span class="n">1</span><span>Run from the active bank</span></li>
+          <li><span class="n">2</span><span>Erase the inactive bank</span></li>
+          <li><span class="n">3</span><span>Write the new image, block by block</span></li>
+          <li><span class="n">4</span><span>Verify signature and version against the stored minimum</span></li>
+          <li><span class="n">5</span><span>Write the validity marker, last</span></li>
+          <li><span class="n">6</span><span>Switch banks at the next reset; keep the old bank as fallback</span></li>
+          <li><span class="n">7</span><span>Raise the stored minimum only after the new software starts</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">The general A/B update pattern, drawn for illustration. No programme, customer or supplier specifics.</p>
+    <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
+  </div>
+</section>
+
+<style>
 #contact{background:var(--bp);color:#fff}
 #contact .lede{color:rgba(255,255,255,.82)}
 .cl{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -389,6 +459,58 @@ mp.onclick=()=>mode('par');ms.onclick=()=>mode('ser');
 mode('par');
 const ioS=new IntersectionObserver(es=>{if(es[0].isIntersecting){mode('par');if(!reduce)setTimeout(()=>mode('ser'),4200);ioS.disconnect();}},{threshold:.4});
 ioS.observe(lanes);
+
+/* ---------- FOTA A/B ---------- */
+const A0={f:100,v:'v4',m:1},B0={f:100,v:'v3',m:1};
+const fr=(s,a,b,act,min,msg,x)=>({s,a,b,act,min,msg,x});
+const Wr=(p,v)=>({f:p,v:v,m:0});
+const FS={
+ ok:[fr(0,A0,B0,'A','v4','Running v4 from Bank A. Bank B still holds the previous image.'),
+     fr(1,A0,{f:0,v:'',m:0},'A','v4','Bank B is erased. The car keeps running on Bank A.'),
+     fr(2,A0,Wr(30,'v5'),'A','v4','Writing v5 into Bank B, block by block.'),
+     fr(2,A0,Wr(65,'v5'),'A','v4','Writing v5 into Bank B, block by block.'),
+     fr(2,A0,Wr(100,'v5'),'A','v4','Image written. Not trusted yet.'),
+     fr(3,A0,Wr(100,'v5'),'A','v4','Signature valid. v5 is not older than the stored minimum v4.'),
+     fr(4,A0,{f:100,v:'v5',m:1},'A','v4','Validity marker written, as the very last step.'),
+     fr(5,A0,{f:100,v:'v5',m:1},'B','v4','Next reset: the ECU runs from Bank B. Bank A stays intact as the fallback.'),
+     fr(6,A0,{f:100,v:'v5',m:1},'B','v5','v5 has started cleanly, so only now does the stored minimum rise to v5.')],
+ cut:[fr(0,A0,B0,'A','v4','Running v4 from Bank A.'),
+     fr(1,A0,{f:0,v:'',m:0},'A','v4','Bank B is erased.'),
+     fr(2,A0,Wr(30,'v5'),'A','v4','Writing v5 into Bank B.'),
+     fr(2,A0,Wr(55,'v5'),'A','v4','Power is lost at 55%.',1),
+     fr(5,A0,Wr(55,'v5'),'A','v4','At reset Bank B has no validity marker, so there is no switch. v4 runs as before, and the update can simply be retried.',1)],
+ old:[fr(0,A0,B0,'A','v4','Running v4 from Bank A.'),
+     fr(1,A0,{f:0,v:'',m:0},'A','v4','Bank B is erased.'),
+     fr(2,A0,Wr(50,'v3'),'A','v4','A genuinely signed but older image, v3, is written.'),
+     fr(2,A0,Wr(100,'v3'),'A','v4','Image written.'),
+     fr(3,A0,{f:100,v:'v3',m:0,bad:1},'A','v4','Signature is valid, but v3 is older than the stored minimum v4: rejected. No marker, no switch. This is the anti-rollback control in the TARA section below.',1)]
+};
+const $f=id=>document.getElementById(id);
+const fli=[...$f('fs').children];
+let ft=[];
+function bank(k,b,act){
+  const fl=$f('fl'+k);fl.querySelector('i').style.width=b.f+'%';fl.querySelector('span').textContent=b.v?b.v+' image':'';
+  fl.classList.toggle('bad',!!b.bad);
+  $f('bk'+k).classList.toggle('act',act);$f('s'+k).textContent=act?'running':'inactive';
+  const m=$f('m'+k);m.textContent=b.m?'valid':(b.f?'none':'erased');m.className=b.m?'on':(b.bad?'no':'');
+}
+function frame(F){
+  bank('A',F.a,F.act==='A');bank('B',F.b,F.act==='B');
+  $f('minv').textContent=F.min;
+  const g=$f('fmsg');g.textContent=F.msg;g.classList.toggle('err',!!F.x);
+  fli.forEach((l,i)=>{l.className=i<F.s?'done':i===F.s?(F.x?'x':'on'):'';});
+}
+function fplay(k){
+  ft.forEach(clearTimeout);ft=[];
+  ['ok','cut','old'].forEach(n=>$f('f-'+n).setAttribute('aria-pressed',n===k));
+  const L=FS[k];
+  if(reduce){frame(L[L.length-1]);return;}
+  L.forEach((F,i)=>ft.push(setTimeout(()=>frame(F),i*1300)));
+}
+['ok','cut','old'].forEach(n=>$f('f-'+n).onclick=()=>fplay(n));
+frame(FS.ok[0]);
+const ioF=new IntersectionObserver(es=>{if(es[0].isIntersecting){fplay('ok');ioF.disconnect();}},{threshold:.4});
+ioF.observe($f('bkA'));
 
 /* ---------- measured boot: SHA-256 of each section's text ---------- */
 const secs=[...document.querySelectorAll('[data-measure]')];
