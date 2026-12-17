@@ -169,6 +169,58 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 </section>
 
 <style>
+#startup{background:var(--bp);color:#fff}
+#startup .lede{color:rgba(255,255,255,.85)}
+#startup .hash,#startup .hash b{color:rgba(255,255,255,.85)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 20px}
+.sw button{color:#fff;border-color:rgba(255,255,255,.6)}
+.sw button[aria-pressed=true]{background:#fff;color:var(--bp);border-color:#fff}
+.lanes{display:grid;gap:10px}
+.ln{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.ln>b{font:600 14px 'IBM Plex Mono',monospace}
+.trk2{position:relative;height:44px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden}
+.br{position:absolute;top:5px;bottom:5px;border-radius:5px;display:flex;align-items:center;padding:0 8px;font:500 12.5px 'IBM Plex Sans',sans-serif;color:#0d1b2e;white-space:nowrap;overflow:hidden;transform-origin:left;animation:grow .45s ease-out both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.br.k0{background:#8fb6ff}.br.k1{background:#ffc078}.br.k2{background:#f59ab0}
+.br.os{background:#fff}.br.f{background:rgba(255,255,255,.35);color:#fff}
+.br.rst{background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 6px,transparent 6px 12px);color:rgba(255,255,255,.8)}
+.br.x{background:repeating-linear-gradient(135deg,rgba(229,56,59,.55) 0 6px,rgba(229,56,59,.3) 6px 12px);color:#fff;font-weight:600;top:0;bottom:0;border-radius:0;border-left:2px solid var(--red);border-right:2px solid var(--red)}
+.ax2{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7)}
+.ax2 span:last-child{display:flex;justify-content:space-between}
+.out{margin-top:20px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.out p{margin:0}
+.out .res{font-size:18px;font-weight:600;padding-left:14px;border-left:3px solid var(--red)}
+.out .res.ok{border-color:#fff}
+.out small{color:rgba(255,255,255,.75);font-size:14px}
+.how{margin:28px 0 0;padding:20px 0 0 20px;border-top:1px solid rgba(255,255,255,.25);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:15px;color:rgba(255,255,255,.85)}
+.how b{color:#fff}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.out{grid-template-columns:minmax(0,1fr)}.ln,.ax2{grid-template-columns:48px minmax(0,1fr)}}
+</style>
+<section id="startup" class="band" data-measure>
+  <div class="in">
+    <h2>Start-up order is a design decision</h2>
+    <p class="lede">On a multicore AURIX, two contracts have to agree: when the OS allows the other cores to start, and the order RAM is initialised in. Some AUTOSAR OS configurations require the other cores to stay in reset until core 0 has started the OS. If the start-up code releases them earlier, the ECU does not start. This is how I resolve it.</p>
+    <div class="sw">
+      <button id="m-par" aria-pressed="true">Parallel RAM init</button>
+      <button id="m-ser" aria-pressed="false">Core-0 serialised: my approach</button>
+    </div>
+    <div class="lanes" id="lanes"></div>
+    <div class="ax2"><span></span><span><span>reset</span><span>time</span><span>application running</span></span></div>
+    <div class="out">
+      <p class="res" id="res">If the OS requires the other cores to stay in reset until it starts, this order fails: CPU1 and CPU2 run before StartOS.</p>
+      <small id="res2">Every core initialises its own RAM at the same time. Fast, but the order is not the one the OS allows.</small>
+    </div>
+    <ol class="how">
+      <li><b>Write down both contracts.</b> What the OS expects at start-up, what each core's RAM needs, and which data must survive which reset.</li>
+      <li><b>Pick the order both sides can prove,</b> not the fastest one. One core, one fixed sequence, no data touched before it is initialised.</li>
+      <li><b>Fix it in the integration layer.</b> Change the start-up order, not the vendor components, so every later update stays drop-in.</li>
+    </ol>
+    <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
+  </div>
+</section>
+
+<style>
 #contact{background:var(--bp);color:#fff}
 #contact .lede{color:rgba(255,255,255,.82)}
 .cl{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -309,6 +361,34 @@ document.getElementById('link').onclick=()=>run(1);
 document.getElementById('unlink').onclick=()=>run(-1);
 const roC=new ResizeObserver(()=>{lay();draw(prog);});roC.observe(cv);
 const ioL=new IntersectionObserver(es=>{if(es[0].isIntersecting&&prog===0){run(1);ioL.disconnect();}},{threshold:.5});ioL.observe(cv);
+
+/* ---------- multicore start-up ---------- */
+const MODES={
+ par:{bars:[
+   ['CPU0',[[0,18,'init RAM0','k0'],[18,24,'release','f'],[24,62,'waits for the other cores','rst'],[62,100,'StartOS, OS running','os']]],
+   ['CPU1',[[22,62,'','x'],[24,56,'init RAM1','k1']]],
+   ['CPU2',[[22,62,'','x'],[24,59,'init RAM2','k2']]]],
+  res:'If the OS requires the other cores to stay in reset until it starts, this order fails: CPU1 and CPU2 run before StartOS.',
+  res2:'Every core initialises its own RAM at the same time. Fast, but the red band is time the OS does not allow those cores to run.',ok:0},
+ ser:{bars:[
+   ['CPU0',[[0,17,'init RAM0','k0'],[17,34,'init RAM1','k1'],[34,51,'init RAM2','k2'],[51,58,'done flags','f'],[58,100,'StartOS, OS running','os']]],
+   ['CPU1',[[0,64,'held in reset','rst'],[64,72,'skip init','f'],[72,100,'OS running','os']]],
+   ['CPU2',[[0,66,'held in reset','rst'],[66,74,'skip init','f'],[74,100,'OS running','os']]]],
+  res:'Starts every time: core 0 initialises all RAM in one fixed order, then starts the OS, which brings up the other cores.',
+  res2:'Slower than parallel, but provable: no core can touch shared or OS data before it is initialised.',ok:1}
+};
+const lanes=document.getElementById('lanes'), mp=document.getElementById('m-par'), ms=document.getElementById('m-ser');
+function mode(k){
+  const m=MODES[k];
+  mp.setAttribute('aria-pressed',k==='par');ms.setAttribute('aria-pressed',k==='ser');
+  lanes.innerHTML=m.bars.map(([c,bs])=>`<div class="ln"><b>${c}</b><div class="trk2">${bs.map(([a,z,t,cl])=>`<span class="br ${cl}" style="left:${a}%;width:${z-a}%;animation-delay:${(a/100*2.2).toFixed(2)}s">${t}</span>`).join('')}</div></div>`).join('');
+  const r=document.getElementById('res');r.textContent=m.res;r.classList.toggle('ok',!!m.ok);
+  document.getElementById('res2').textContent=m.res2;
+}
+mp.onclick=()=>mode('par');ms.onclick=()=>mode('ser');
+mode('par');
+const ioS=new IntersectionObserver(es=>{if(es[0].isIntersecting){mode('par');if(!reduce)setTimeout(()=>mode('ser'),4200);ioS.disconnect();}},{threshold:.4});
+ioS.observe(lanes);
 
 /* ---------- measured boot: SHA-256 of each section's text ---------- */
 const secs=[...document.querySelectorAll('[data-measure]')];
