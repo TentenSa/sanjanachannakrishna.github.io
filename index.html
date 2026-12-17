@@ -493,6 +493,30 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 </section>
 
 <style>
+.tl{margin-top:28px}
+.ax{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;font:13px 'IBM Plex Mono',monospace;color:var(--mute)}
+.ax .yrs{position:relative;height:20px}
+.ax .yrs span{position:absolute;transform:translateX(-50%)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row b{display:block;font-weight:600}
+.row small{color:var(--mute);font-size:14px}
+.trk{position:relative;height:14px;background:var(--tint);border-radius:7px}
+.trk i{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--bp)}
+.trk i.alt{background:var(--red)}
+.off{margin-top:28px;color:var(--mute)}
+@media(max-width:600px){.row,.ax{grid-template-columns:minmax(0,1fr)}.ax div:first-child{display:none}}
+</style>
+<section id="log" class="band" data-measure>
+  <div class="in">
+    <h2>Eight years, one employer, four roles</h2>
+    <p class="lede">All at Robert Bosch Global Software Technologies, Bengaluru, apart from thirteen months on site in Budapest as the link between the two engineering centres on security regulation and requirements.</p>
+    <div class="tl" id="tl"></div>
+    <p class="off">Off the clock: a PS5, a slow anime rotation, manga, and a long-running Pokémon Vortex team.</p>
+    <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
+  </div>
+</section>
+
+<style>
 #contact{background:var(--bp);color:#fff}
 #contact .lede{color:rgba(255,255,255,.82)}
 .cl{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -748,6 +772,19 @@ const G=[
  ['EU AI Act, CRA','Assessed for connected vehicle categories M and N, down to feature requirements','European Union']
 ];
 document.getElementById('rg').innerHTML=G.map(([a,b,c])=>`<div><b>${a}</b><span><em>${c}</em>${b}</span></div>`).join('');
+
+/* ---------- career timeline ---------- */
+const A=2018.4, Z=2027;
+const pc=y=>((y-A)/(Z-A)*100).toFixed(2);
+const T=[
+ ['Software Engineer','AUTOSAR BSW, NVM stack',2018.54,2021.0,0],
+ ['Senior Software Engineer','NVM architecture across OEM programmes',2021.0,2025.0,0],
+ ['Expat assignment, Budapest','Security regulation and requirements liaison',2023.58,2024.67,1],
+ ['Lead Software Engineer','NVM architecture, ISO/SAE 21434 PSM',2025.0,2026.97,0]
+];
+const yrs=[2019,2021,2023,2025,2027];
+document.getElementById('tl').innerHTML=`<div class="ax"><div></div><div class="yrs">${yrs.map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div></div>`+
+ T.map(([r,d,s,e,a])=>`<div class="row"><div><b>${r}</b><small>${d}</small></div><div class="trk"><i class="${a?'alt':''}" style="left:${pc(s)}%;width:${(pc(e)-pc(s)).toFixed(2)}%"></i></div></div>`).join('');
 
 /* ---------- measured boot: SHA-256 of each section's text ---------- */
 const secs=[...document.querySelectorAll('[data-measure]')];
