@@ -159,7 +159,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
         <div class="big">691</div>
         <p>memory sections, 161 KB in total, that a GHS to HighTec GCC toolchain migration placed in the wrong memory. I fixed the routing rules rather than moving sections one by one: code to program flash, per-core data to each core's scratchpad, shared buffers to LMU.</p>
         <div class="ctl"><button class="solid" id="link">Run the linker</button><button id="unlink">Reset</button></div>
-        <div id="lstat">691 sections in .unspecified</div>
+        <div id="lstat" data-live>691 sections in .unspecified</div>
       </div>
       <div>
         <canvas id="cv" aria-label="Animation of 691 dots moving from an unplaced pool into memory regions"></canvas>
@@ -207,11 +207,11 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
       <button id="m-par" aria-pressed="true">Parallel RAM init</button>
       <button id="m-ser" aria-pressed="false">Core-0 serialised: my approach</button>
     </div>
-    <div class="lanes" id="lanes"></div>
+    <div class="lanes" id="lanes" data-live></div>
     <div class="ax2"><span></span><span><span>reset</span><span>time</span><span>application running</span></span></div>
     <div class="out">
-      <p class="res" id="res">If the OS requires the other cores to stay in reset until it starts, this order fails: CPU1 and CPU2 run before StartOS.</p>
-      <small id="res2">Every core initialises its own RAM at the same time. Fast, but the order is not the one the OS allows.</small>
+      <p class="res" id="res" data-live>If the OS requires the other cores to stay in reset until it starts, this order fails: CPU1 and CPU2 run before StartOS.</p>
+      <small id="res2" data-live>Every core initialises its own RAM at the same time. Fast, but the order is not the one the OS allows.</small>
     </div>
     <ol class="how">
       <li><b>Write down both contracts.</b> What the OS expects at start-up, what each core's RAM needs, and which data must survive which reset.</li>
@@ -268,12 +268,12 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
           <button id="f-cut" aria-pressed="false">Power lost mid-write</button>
           <button id="f-old" aria-pressed="false">Older image offered</button>
         </div>
-        <div class="banks">
+        <div class="banks" data-live>
           <div class="bk" id="bkA"><h3>Bank A <small id="sA"></small></h3><div class="fl" id="flA"><i></i><span></span></div><div class="mk">validity marker <b id="mA"></b></div></div>
           <div class="bk" id="bkB"><h3>Bank B <small id="sB"></small></h3><div class="fl" id="flB"><i></i><span></span></div><div class="mk">validity marker <b id="mB"></b></div></div>
         </div>
-        <div class="minv">stored minimum version <b id="minv">v4</b></div>
-        <div class="fmsg" id="fmsg"></div>
+        <div class="minv" data-live>stored minimum version <b id="minv">v4</b></div>
+        <div class="fmsg" id="fmsg" data-live></div>
       </div>
       <div>
         <ol class="fs" id="fs">
@@ -383,7 +383,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
       </div>
       <div>
         <div class="mx" id="mx"></div>
-        <p style="margin:14px 0 0">Risk value <span id="rv">3</span> <span id="rt" style="color:var(--mute)">· impact major, feasibility medium</span></p>
+        <p style="margin:14px 0 0">Risk value <span id="rv" data-live>3</span> <span id="rt" data-live style="color:var(--mute)">· impact major, feasibility medium</span></p>
         <p class="note">Matrix in the style of ISO/SAE 21434 Annex H. A generic example, not taken from any customer programme.</p>
       </div>
     </div>
@@ -775,14 +775,19 @@ function show(n){
   if(pts.length>1){tr.setAttribute('d','M'+pts.map(q=>q.join(' ')).join(' L'));tr.setAttribute('opacity','1');}
   else tr.setAttribute('opacity','0');
 }
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen=(el,th,fn)=>{const o=new IntersectionObserver(es=>{const e=es[es.length-1];if(e.isIntersecting&&e.intersectionRatio>=th){o.disconnect();fn();}},{threshold:th});o.observe(el);return o;};
+let bootAuto=0;
+function stopBoot(){clearTimeout(bootAuto);clearInterval(timer);}
 function play(){
-  clearInterval(timer);show(0);
+  stopBoot();
+  if(reduce){show(S.length-1);return;}
+  show(0);
   timer=setInterval(()=>{if(k>=S.length-1){clearInterval(timer);return;}show(k+1);},1500);
 }
 document.getElementById('play').onclick=play;
-document.getElementById('stepb').onclick=()=>{clearInterval(timer);show(k>=S.length-1?0:k+1);};
-reduce?show(S.length-1):setTimeout(play,600);
+document.getElementById('stepb').onclick=()=>{stopBoot();show(k>=S.length-1?0:k+1);};
+if(reduce)show(S.length-1);else bootAuto=setTimeout(play,600);
 
 /* ---------- nav overflow hint ---------- */
 const nsc=document.querySelector('nav .scroll');
@@ -832,20 +837,21 @@ function draw(pr){
 }
 let prog=0;
 const st=document.getElementById('lstat');
+let p0=0;
 function anim(ts){
   if(!t0)t0=ts;
-  const d=(ts-t0)/2600;
-  prog=dir>0?Math.min(1,d):Math.max(0,1-d);
+  const tgt=dir>0?1:0, d=Math.min(1,(ts-t0)/(2600*Math.max(.05,Math.abs(tgt-p0))));
+  prog=p0+(tgt-p0)*d;
   draw(prog);
   const placed=dots.filter((q,i)=>Math.min(1,Math.max(0,(prog*1.6-(i/N)*.6)))>=1).length;
   st.textContent=`${placed} of 691 placed · ${N-placed} in .unspecified`;
   if((dir>0&&prog<1)||(dir<0&&prog>0))raf=requestAnimationFrame(anim);
 }
-function run(dr){cancelAnimationFrame(raf);t0=0;dir=dr;if(reduce){prog=dr>0?1:0;draw(prog);st.textContent=dr>0?'691 of 691 placed · 0 in .unspecified':'691 sections in .unspecified';}else raf=requestAnimationFrame(anim);}
-document.getElementById('link').onclick=()=>run(1);
-document.getElementById('unlink').onclick=()=>run(-1);
+function run(dr){cancelAnimationFrame(raf);t0=0;dir=dr;p0=prog;if(reduce){prog=dr>0?1:0;draw(prog);st.textContent=dr>0?'691 of 691 placed · 0 in .unspecified':'691 sections in .unspecified';}else raf=requestAnimationFrame(anim);}
+document.getElementById('link').onclick=()=>{ioL.disconnect();run(1);};
+document.getElementById('unlink').onclick=()=>{ioL.disconnect();run(-1);};
 const roC=new ResizeObserver(()=>{lay();draw(prog);});roC.observe(cv);
-const ioL=new IntersectionObserver(es=>{if(es[0].isIntersecting&&prog===0){run(1);ioL.disconnect();}},{threshold:.5});ioL.observe(cv);
+const ioL=seen(cv,.5,()=>{if(prog===0)run(1);});
 
 /* ---------- multicore start-up ---------- */
 const MODES={
@@ -872,11 +878,12 @@ function mode(k){
   const r=document.getElementById('res');r.textContent=m.res;r.classList.toggle('ok',!!m.ok);
   document.getElementById('res2').textContent=m.res2;
 }
-mp.onclick=()=>mode('par');ms.onclick=()=>mode('ser');
+let sAuto=0;
+mp.onclick=()=>{clearTimeout(sAuto);ioS.disconnect();mode('par');};ms.onclick=()=>{clearTimeout(sAuto);ioS.disconnect();mode('ser');};
+var ioS=seen(lanes,.4,()=>{mode('par');if(!reduce)sAuto=setTimeout(()=>mode('ser'),4200);});
 mode('par');
 let lw0=0;const roS=new ResizeObserver(()=>{const w=lanes.clientWidth;if(Math.abs(w-lw0)>40){lw0=w;mode(curMode);}});roS.observe(lanes);
-const ioS=new IntersectionObserver(es=>{if(es[0].isIntersecting){mode('par');if(!reduce)setTimeout(()=>mode('ser'),4200);ioS.disconnect();}},{threshold:.4});
-ioS.observe(lanes);
+
 
 /* ---------- FOTA A/B ---------- */
 const A0={f:100,v:'v4',m:1},B0={f:100,v:'v3',m:1};
@@ -925,10 +932,9 @@ function fplay(k){
   if(reduce){frame(L[L.length-1]);return;}
   L.forEach((F,i)=>ft.push(setTimeout(()=>frame(F),i*1300)));
 }
-['ok','cut','old'].forEach(n=>$f('f-'+n).onclick=()=>fplay(n));
+['ok','cut','old'].forEach(n=>$f('f-'+n).onclick=()=>{ioF.disconnect();fplay(n);});
 frame(FS.ok[0]);
-const ioF=new IntersectionObserver(es=>{if(es[0].isIntersecting){fplay('ok');ioF.disconnect();}},{threshold:.4});
-ioF.observe($f('bkA'));
+var ioF=seen($f('bkA'),.4,()=>fplay('ok'));
 
 /* ---------- TARA matrix ---------- */
 const imp=['Severe','Major','Moderate','Negligible'], fea=['High','Medium','Low','Very low'];
@@ -989,11 +995,10 @@ const secs=[...document.querySelectorAll('[data-measure]')];
 const meas=document.getElementById('meas');
 async function measure(){
   if(!(crypto&&crypto.subtle)){meas.textContent='hashing unavailable';return;}
+  const snap=secs.map(s=>{const c=s.cloneNode(true);c.querySelectorAll('.hash,script,style,[data-live]').forEach(n=>n.remove());return c.textContent.replace(/\s+/g,' ').trim();});
   let ok=0;
-  for(const s of secs){
-    const c=s.cloneNode(true);
-    c.querySelectorAll('.hash,script,style,#lstat,#rv,#rt').forEach(n=>n.remove());
-    const txt=c.textContent.replace(/\s+/g,' ').trim();
+  for(const [i,s] of secs.entries()){
+    const txt=snap[i];
     const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));
     const hx=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
     const h=s.querySelector('[data-h]'), o=s.querySelector('[data-ok]');
