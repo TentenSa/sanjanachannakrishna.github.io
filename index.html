@@ -45,7 +45,7 @@ nav .scroll{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none;pad
 nav .scroll a:focus-visible{outline-offset:-3px}
 nav .scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px;opacity:.85}
 nav .scroll a:hover{background:rgba(255,255,255,.1);opacity:1}
-nav .scroll.more{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+nav .scroll.nfade{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
 nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 @media(max-width:760px){nav .meas{display:none}}
 </style>
@@ -313,7 +313,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 .iss dl{margin:0;display:grid;gap:8px}
 .iss dt{font:500 13px 'IBM Plex Mono',monospace;color:#ff9a9c}
 .iss dd{margin:0;font-size:15px}
-.more{margin:22px 0 0;color:#9fb1c8;font-size:15px}
+#recent .more{margin:22px 0 0;color:#9fb1c8;font-size:15px}
 @media(max-width:900px){.iss{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="recent" class="band" data-measure>
@@ -626,6 +626,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 .offh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .pz{color:#fff;border-color:rgba(255,255,255,.7)}
 .pz[aria-pressed=true]{background:#fff;color:var(--bp)}
+.desk.paused *{animation-play-state:paused!important}
 #off .hash,#off .hash b{color:rgba(255,255,255,.85)}
 .desk{margin-top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 18px;padding:18px 8px 8px}
 .sk{position:relative;display:block;padding:22px 20px 20px;border-radius:4px;background:#fff;color:#0f1a2a;border:1.5px solid #c9d6e8;box-shadow:0 12px 24px -14px rgba(0,0,0,.6);transform:rotate(var(--r)) translateY(var(--y,0));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;cursor:pointer;outline:none}
@@ -810,7 +811,7 @@ if(reduce)show(S.length-1);else bootAuto=setTimeout(play,600);
 
 /* ---------- nav overflow hint ---------- */
 const nsc=document.querySelector('nav .scroll');
-const nhint=()=>nsc.classList.toggle('more',nsc.scrollLeft+nsc.clientWidth<nsc.scrollWidth-4);
+const nhint=()=>nsc.classList.toggle('nfade',nsc.scrollLeft+nsc.clientWidth<nsc.scrollWidth-4);
 nsc.addEventListener('scroll',nhint,{passive:true});new ResizeObserver(nhint).observe(nsc);
 
 /* ---------- linker canvas ---------- */
@@ -898,7 +899,7 @@ let curMode='par', narrow=false;
 function mode(k){
   const m=MODES[k];curMode=k;narrow=lanes.clientWidth<560;
   mp.setAttribute('aria-pressed',k==='par');ms.setAttribute('aria-pressed',k==='ser');
-  lanes.innerHTML=m.bars.map(([c,bs])=>`<div class="ln"><b>${c}</b><div class="trk2">${bs.map(([a,z,t,cl,sh])=>`<span class="br ${cl}" title="${t}" style="left:${a}%;width:${z-a}%;animation-delay:${(a/100*2.2).toFixed(2)}s">${narrow?sh:t}</span>`).join('')}</div></div>`).join('');
+  lanes.innerHTML=m.bars.map(([c,bs])=>`<div class="ln"><b>${c}</b><div class="trk2">${bs.map(([a,z,t,cl,sh])=>`<span class="br ${cl}" title="${t}" style="left:${a}%;width:${z-a}%;animation-delay:${(a/100*2.2).toFixed(2)}s">${narrow?(sh??''):t}</span>`).join('')}</div></div>`).join('');
   lanes.querySelectorAll('.br').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.textContent=e.textContent===e.title?(MODES[k].bars.flat(2).find(x=>Array.isArray(x)&&x[2]===e.title)||[])[4]||'':'';if(e.scrollWidth>e.clientWidth+1)e.textContent='';}});
   const r=document.getElementById('res');r.textContent=m.res;r.classList.toggle('ok',!!m.ok);
   document.getElementById('res2').textContent=m.res2;
@@ -950,7 +951,8 @@ function frame(F){
   const g=$f('fmsg');g.textContent=F.msg;g.classList.toggle('err',!!F.x);
   fli.forEach((l,i)=>{l.className=i<F.s?'done':i===F.s?(F.x?'x':'on'):'';});
 }
-function fplay(k,user){
+let fk='ok';
+function fplay(k,user){fk=k;
   ft.forEach(clearTimeout);ft=[];
   ['ok','cut','old'].forEach(n=>$f('f-'+n).setAttribute('aria-pressed',n===k));
   const L=FS[k];
@@ -1012,7 +1014,7 @@ function lift(i){sks.forEach((c,k)=>c.classList.toggle('run',k===i));}
 sks.forEach((c,k)=>{c.onmouseenter=()=>{hov=k;sk=k;lift(k);};c.onmouseleave=()=>{hov=null;};c.onclick=()=>{sk=k;lift(k);};});
 function dTick(){if(hov===null){sk=(sk+1)%sks.length;lift(sk);}}
 function dSync(){clearInterval(dT);if(dVis&&!paused&&!reduce)dT=setInterval(dTick,3200);if(!dVis)lift(-1);else if(!sks.some(c=>c.classList.contains('run')))lift(sk);}
-dpz.onclick=()=>{paused=!paused;dpz.setAttribute('aria-pressed',paused);dpz.textContent=paused?'Resume cards':'Pause cards';dSync();};
+dpz.onclick=()=>{paused=!paused;document.getElementById('desk').classList.toggle('paused',paused);dpz.setAttribute('aria-pressed',paused);dpz.textContent=paused?'Resume cards':'Pause cards';dSync();};
 new IntersectionObserver(es=>{dVis=es[es.length-1].isIntersecting;dSync();},{threshold:.15}).observe(document.getElementById('desk'));
 lift(0);
 
@@ -1022,8 +1024,8 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{
   if(!reduce){dSync();return;}
   stopBoot();show(S.length-1);
   clearTimeout(sAuto);
-  if(ft.length){ft.forEach(clearTimeout);ft=[];}
-  cancelAnimationFrame(raf);if(dir){prog=dir>0?1:0;draw(prog);}
+  if(ft.length){ft.forEach(clearTimeout);ft=[];frame(FS[fk][FS[fk].length-1]);}
+  cancelAnimationFrame(raf);if(dir)run(dir);
   dSync();
 });
 
