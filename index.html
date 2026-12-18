@@ -44,7 +44,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 <nav><div class="in">
   <strong>Sanjana Channakrishna</strong>
   <div class="scroll">
-    <a href="#boot">Boot</a><a href="#own">At a glance</a><a href="#linker">Linker</a><a href="#startup">Start-up</a><a href="#fota">Update</a><a href="#recent">Recent</a><a href="#tara">TARA</a><a href="#regs">Regulations</a><a href="#builds">Public builds</a><a href="#log">Career</a><a href="#contact">Contact</a>
+    <a href="#boot">Boot</a><a href="#own">At a glance</a><a href="#linker">Linker</a><a href="#startup">Start-up</a><a href="#fota">Update</a><a href="#recent">Recent</a><a href="#tara">TARA</a><a href="#regs">Regulations</a><a href="#builds">Public builds</a><a href="#log">Career</a><a href="#off">Off the clock</a><a href="#contact">Contact</a>
   </div>
   <span class="meas" id="meas">measuring page…</span>
 </div></nav>
@@ -601,7 +601,44 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
         </div>
       </article>
     </div>
-    <p class="off">Off the clock: a PS5, a slow anime rotation, manga, and a long-running Pokémon Vortex team.</p>
+    <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
+  </div>
+</section>
+
+<style>
+#off{background:var(--tint)}
+.sched{position:relative;margin-top:28px;background:#0d1b2e;color:#dbe6f5;border-radius:14px;padding:18px 0 10px;box-shadow:0 20px 40px -24px rgba(13,27,46,.8);overflow:hidden}
+.sched .top{display:flex;justify-content:space-between;gap:12px;padding:0 22px 12px;border-bottom:1px solid #223450;font:500 13px 'IBM Plex Mono',monospace;color:#7f93ad}
+.sched .top b{color:#fff;font-weight:500}
+.tk{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 6.5em;gap:16px;align-items:center;padding:12px 22px;border-bottom:1px solid #17293f;transition:background .3s}
+.tk:last-child{border-bottom:0}
+.tk code{font:600 14px 'IBM Plex Mono',monospace;color:#8fb6ff}
+.tk p{margin:0;font-size:15px}
+.tk .st3{justify-self:end;font:500 12px 'IBM Plex Mono',monospace;padding:3px 9px;border-radius:999px;border:1px solid #3a5070;color:#7f93ad}
+.tk.run{background:rgba(229,56,59,.12)}
+.tk.run .st3{border-color:var(--red);background:var(--red);color:#fff}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px;margin-left:10px;vertical-align:-2px}
+.eq i{width:4px;background:#ff8a8c;border-radius:1px;animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.45s}.eq i:nth-child(4){animation-delay:.1s}.eq i:nth-child(5){animation-delay:.35s}
+@keyframes eq{from{height:3px}to{height:16px}}
+.stamp{width:54px;height:54px;margin:-14px 0 -14px 12px;vertical-align:middle;transform:rotate(-14deg)}
+.stamp text{font-family:'IBM Plex Sans Condensed',sans-serif;fill:var(--red)}
+@media(max-width:640px){.tk{grid-template-columns:minmax(0,1fr) 6.5em}.tk p{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="off" class="band" data-measure>
+  <div class="in">
+    <h2>Off the clock</h2>
+    <p class="lede">The other tasks in the schedule. One of them is always running.</p>
+    <div class="sched" id="sched">
+      <div class="top"><span><b>task list</b> · round robin</span><span id="tick">tick 0</span></div>
+      <div class="tk"><code>Task_Music</code><p>Rock, heavy metal, techno and EDM<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p><span class="st3">READY</span></div>
+      <div class="tk"><code>Task_Travel</code><p>25 countries so far, and always planning the next one<svg class="stamp" viewBox="0 0 120 120" aria-label="Passport stamp: 25 countries"><circle cx="60" cy="60" r="54" fill="none" stroke="#e5383b" stroke-width="4"/><circle cx="60" cy="60" r="45" fill="none" stroke="#e5383b" stroke-width="2" stroke-dasharray="4 4"/><text x="60" y="62" text-anchor="middle" font-size="38" font-weight="700">25</text><text x="60" y="84" text-anchor="middle" font-size="12" font-weight="600">COUNTRIES</text></svg></p><span class="st3">READY</span></div>
+      <div class="tk"><code>Task_Play</code><p>Story games and RPGs on the PS5, Pokémon GO on the way</p><span class="st3">READY</span></div>
+      <div class="tk"><code>Task_Read</code><p>Dostoevsky, Kafka, C. S. Lewis, fiction, and a lot of manga</p><span class="st3">READY</span></div>
+      <div class="tk"><code>Task_Anime</code><p>Watching anime</p><span class="st3">READY</span></div>
+      <div class="tk"><code>Task_Guitar</code><p>Playing guitar</p><span class="st3">READY</span></div>
+      <div class="tk"><code>Task_Gym</code><p>Lifting at the gym</p><span class="st3">READY</span></div>
+    </div>
     <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
   </div>
 </section>
@@ -870,6 +907,16 @@ cds.forEach((c,i)=>c.querySelector('.hd').onclick=()=>{
   cds.forEach(d=>{d.classList.remove('open');d.querySelector('.hd').setAttribute('aria-expanded','false');d.querySelector('.bd').hidden=true;});
   if(!was){c.classList.add('open');c.querySelector('.hd').setAttribute('aria-expanded','true');c.querySelector('.bd').hidden=false;}
 });
+
+/* ---------- off the clock scheduler ---------- */
+const tks=[...document.querySelectorAll('#sched .tk')];
+let tn=0;
+function sched(){
+  tks.forEach((t,i)=>{const on=i===tn%tks.length;t.classList.toggle('run',on);t.querySelector('.st3').textContent=on?'RUNNING':'READY';});
+  document.getElementById('tick').textContent='tick '+tn;tn++;
+}
+sched();
+if(!reduce)setInterval(sched,1600);
 
 /* ---------- measured boot: SHA-256 of each section's text ---------- */
 const secs=[...document.querySelectorAll('[data-measure]')];
