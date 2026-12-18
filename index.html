@@ -6,7 +6,7 @@
 <title>Sanjana Channakrishna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bp:#133c72;--bp2:#0e2f5c;--paper:light-dark(#ffffff,#0b1523);--tint:light-dark(#eef3f9,#101e31);--ink:light-dark(#0f1a2a,#e7edf6);--mute:light-dark(#4b5b72,#9fb1c8);--line:light-dark(#d3dce8,#223450);--red:#e5383b;--wire:rgba(255,255,255,.82)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -607,41 +607,39 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 
 <style>
 #off{background:var(--tint)}
-.sched{position:relative;margin-top:28px;background:#0d1b2e;color:#dbe6f5;border-radius:14px;padding:18px 0 10px;box-shadow:0 20px 40px -24px rgba(13,27,46,.8);overflow:hidden}
-.sched .top{display:flex;justify-content:space-between;gap:12px;padding:0 22px 12px;border-bottom:1px solid #223450;font:500 13px 'IBM Plex Mono',monospace;color:#7f93ad}
-.sched .top b{color:#fff;font-weight:500}
-.tk{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 6.5em;gap:16px;align-items:start;padding:12px 22px;border-bottom:1px solid #17293f;transition:background .3s}
-.tk:last-child{border-bottom:0}
-.tk code{font:600 14px 'IBM Plex Mono',monospace;color:#8fb6ff}
-.tk p{margin:0;font-size:15px}
-.tk code,.tk .st3{margin-top:2px}
-.tk .st3{justify-self:end;font:500 12px 'IBM Plex Mono',monospace;padding:3px 9px;border-radius:999px;border:1px solid #3a5070;color:#7f93ad}
-.tk.run{background:rgba(229,56,59,.12)}
-.tk.run .st3{border-color:var(--red);background:var(--red);color:#fff}
+.desk{margin-top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 18px;padding:26px 8px 8px}
+.sk{position:relative;display:block;padding:26px 20px 20px;border-radius:6px;background:#fffdf7;color:#14202f;box-shadow:0 10px 22px -12px rgba(13,27,46,.55);transform:rotate(var(--r)) translateY(var(--y,0));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:pointer;outline:none}
+.sk::before{content:"";position:absolute;top:-11px;left:50%;width:78px;height:22px;transform:translateX(-50%) rotate(calc(var(--r) * -2));background:rgba(229,215,170,.75);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sk:hover,.sk:focus-visible,.sk.run{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:0 24px 40px -18px rgba(13,27,46,.7);z-index:5}
+.sk:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.sk h3{font:700 30px/1 'Caveat','IBM Plex Sans Condensed',cursive;margin:0 0 6px;color:#14202f}
+.sk p{margin:0;font-size:15px;color:#3a4658}
+.sk.travel{grid-column:span 7;--r:-1.6deg}
+.sk.read{grid-column:span 5;--r:2.2deg;background:#fff3d6}
+.sk.music{grid-column:span 4;--r:-2.4deg;background:#ffe9ea}
+.sk.guitar{grid-column:span 4;--r:1.6deg;background:#e6f0ff;--y:-6px}
+.sk.play{grid-column:span 4;--r:-1.4deg;background:#eaf7f1}
+.sk.gym{grid-column:span 5;--r:1.4deg;background:#f1ecff}
+.sk.anime{grid-column:span 7;--r:-1.2deg;background:#ffeef6}
+.desk .stamps span{color:#c8282b;border-color:#c8282b}
+.desk .stamps span:nth-child(3n+2){color:#1f4f96;border-color:#1f4f96}
+.desk .stamps span:nth-child(3n){color:#a25f00;border-color:#a25f00}
+.desk .eq i{background:#e5383b}
+.desk .xp,.desk .ep{color:#5a6a80}
+.desk .xp b{color:#a25f00}
+.desk .xp span,.desk .ep span{background:#dfe5ee}
+.desk .xp i{background:#e39b2b}
+.desk .ep i{background:#3a6fc4}
+.desk .books span{color:#14202f}
+.desk .gtr line{stroke:#3a4658}
+.desk .bb rect{fill:#3a4658}
+.desk .bb rect:nth-child(n+2){fill:#e5383b}
+@media(max-width:860px){.desk{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.desk .sk{grid-column:span 1;grid-row:auto}.desk .sk.travel{grid-column:span 2}}
+@media(max-width:420px){.desk{grid-template-columns:minmax(0,1fr)}.desk .sk.travel{grid-column:auto}}
 .eq{display:flex;gap:3px;align-items:flex-end;height:16px}
 .eq i{width:4px;background:#ff8a8c;border-radius:1px;animation:eq .9s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.45s}.eq i:nth-child(4){animation-delay:.1s}.eq i:nth-child(5){animation-delay:.35s}
 @keyframes eq{from{height:3px}to{height:16px}}
-.spin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px}
-.whl{display:grid;justify-items:center;gap:16px}
-.whl svg{width:min(100%,420px);height:auto;overflow:visible}
-.wd{cursor:pointer;outline:none}
-.wd path{fill:#133c72;stroke:#0b1523;stroke-width:3;transition:fill .3s}
-.wd:nth-child(2n) path{fill:#0e2f5c}
-.wd:hover path,.wd:focus-visible path{fill:#1d4f8e}
-.wd.on path{fill:var(--red)}
-.wd text{fill:#fff;font:600 15px 'IBM Plex Sans Condensed',sans-serif;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
-.tk-ticks line{stroke:var(--mute);stroke-width:2}
-.hub{fill:#0d1b2e;stroke:#fff;stroke-width:3}
-.hubt{fill:#fff;font:600 14px 'IBM Plex Mono',monospace}
-.ptr{fill:var(--red);stroke:#fff;stroke-width:2}
-.sched .tk{display:none;grid-template-columns:minmax(0,1fr) auto;padding:18px 22px 22px;border:0}
-.sched .tk.run{display:grid;background:none}
-.sched .tk>div{grid-column:1/-1;grid-row:2}
-.sched .tk code{font-size:22px}
-.sched .tk p{font-size:17px}
-.sched{min-height:260px}
-@media(max-width:860px){.spin{grid-template-columns:minmax(0,1fr)}}
 .tk:not(.run) .eq i{animation-play-state:paused}
 .eq{margin:8px 0 0;height:18px}
 .stamps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -673,33 +671,19 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 .bb rect:nth-child(n+2){fill:#ff8a8c}
 .tk.run .bb g{animation:lift 1.1s ease-in-out infinite}
 @keyframes lift{0%,100%{transform:translateY(8px)}50%{transform:translateY(-6px)}}
-@media(max-width:640px){.tk{grid-template-columns:minmax(0,1fr) 6.5em}.tk>div{grid-column:1/-1;grid-row:2}}
 </style>
 <section id="off" class="band" data-measure>
   <div class="in">
     <h2>Off the clock</h2>
-    <p class="lede">The other tasks in the schedule, handed out round robin. Spin the wheel, or click a slice.</p>
-    <div class="spin">
-      <div class="whl">
-        <svg viewBox="-200 -206 400 412" id="whsvg">
-          <g class="tk-ticks"><line x1="-78.1" y1="-162.2" x2="-81.6" y2="-169.4"/><line x1="78.1" y1="-162.2" x2="81.6" y2="-169.4"/><line x1="175.5" y1="-40.1" x2="183.3" y2="-41.8"/><line x1="140.7" y1="112.2" x2="147.0" y2="117.2"/><line x1="0.0" y1="180.0" x2="0.0" y2="188.0"/><line x1="-140.7" y1="112.2" x2="-147.0" y2="117.2"/><line x1="-175.5" y1="-40.1" x2="-183.3" y2="-41.8"/></g>
-          <g id="wheel"><g class="wd" data-i="0" tabindex="0" role="button" aria-label="Run Music"><path d="M-19.1 -39.6L-78.1 -162.2A180 180 0 0 1 78.1 -162.2L19.1 -39.6A44 44 0 0 0 -19.1 -39.6Z"/><text x="0.0" y="-118.0" transform="rotate(0.0 0.0 -118.0)">Music</text></g><g class="wd" data-i="1" tabindex="0" role="button" aria-label="Run Travel"><path d="M19.1 -39.6L78.1 -162.2A180 180 0 0 1 175.5 -40.1L42.9 -9.8A44 44 0 0 0 19.1 -39.6Z"/><text x="92.3" y="-73.6" transform="rotate(51.4 92.3 -73.6)">Travel</text></g><g class="wd" data-i="2" tabindex="0" role="button" aria-label="Run Play"><path d="M42.9 -9.8L175.5 -40.1A180 180 0 0 1 140.7 112.2L34.4 27.4A44 44 0 0 0 42.9 -9.8Z"/><text x="115.0" y="26.3" transform="rotate(102.9 115.0 26.3)">Play</text></g><g class="wd" data-i="3" tabindex="0" role="button" aria-label="Run Read"><path d="M34.4 27.4L140.7 112.2A180 180 0 0 1 0.0 180.0L0.0 44.0A44 44 0 0 0 34.4 27.4Z"/><text x="51.2" y="106.3" transform="rotate(154.3 51.2 106.3)">Read</text></g><g class="wd" data-i="4" tabindex="0" role="button" aria-label="Run Anime"><path d="M0.0 44.0L0.0 180.0A180 180 0 0 1 -140.7 112.2L-34.4 27.4A44 44 0 0 0 0.0 44.0Z"/><text x="-51.2" y="106.3" transform="rotate(205.7 -51.2 106.3)">Anime</text></g><g class="wd" data-i="5" tabindex="0" role="button" aria-label="Run Guitar"><path d="M-34.4 27.4L-140.7 112.2A180 180 0 0 1 -175.5 -40.1L-42.9 -9.8A44 44 0 0 0 -34.4 27.4Z"/><text x="-115.0" y="26.3" transform="rotate(257.1 -115.0 26.3)">Guitar</text></g><g class="wd" data-i="6" tabindex="0" role="button" aria-label="Run Gym"><path d="M-42.9 -9.8L-175.5 -40.1A180 180 0 0 1 -78.1 -162.2L-19.1 -39.6A44 44 0 0 0 -42.9 -9.8Z"/><text x="-92.3" y="-73.6" transform="rotate(308.6 -92.3 -73.6)">Gym</text></g></g>
-          <circle r="40" class="hub"/>
-          <text class="hubt" y="5" text-anchor="middle">CPU</text>
-          <path class="ptr" d="M-13 -206 L13 -206 L0 -180 Z"/>
-        </svg>
-        <button class="solid" id="spinb">Spin</button>
-      </div>
-      <div class="sched" id="sched">
-        <div class="top"><span><b>scheduler</b> · round robin</span><span id="tick">tick 0</span></div>
-      <div class="tk"><code>Task_Music</code><div><p>Rock, heavy metal, techno and EDM</p><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><span class="st3">READY</span></div>
-      <div class="tk"><code>Task_Travel</code><div><p>New countries, and always planning the next one</p><div class="stamps"><span style="--d:0.00s">Thailand</span><span style="--d:0.07s">Germany</span><span style="--d:0.14s">Switzerland</span><span style="--d:0.21s">Hungary</span><span style="--d:0.28s">Poland</span><span style="--d:0.35s">France</span><span style="--d:0.42s">Luxembourg</span><span style="--d:0.49s">Belgium</span><span style="--d:0.56s">Spain</span><span style="--d:0.63s">Italy</span><span style="--d:0.70s">Croatia</span><span style="--d:0.77s">Netherlands</span><span style="--d:0.84s">Sweden</span><span style="--d:0.91s">Norway</span><span style="--d:0.98s">Denmark</span><span style="--d:1.05s">UAE</span><span style="--d:1.12s">India</span><span style="--d:1.19s">Romania</span><span style="--d:1.26s">Serbia</span><span style="--d:1.33s">Slovakia</span><span style="--d:1.40s">Slovenia</span><span style="--d:1.47s">Austria</span><span style="--d:1.54s">Vatican City</span><span style="--d:1.61s">Czech Republic</span></div></div><span class="st3">READY</span></div>
-      <div class="tk"><code>Task_Play</code><div><p>Story games and RPGs on the PS5, Pokémon GO on the way</p><div class="xp" aria-hidden="true"><b>XP</b><span><i></i></span><em>side quests first</em></div></div><span class="st3">READY</span></div>
-      <div class="tk"><code>Task_Read</code><div><p>Dostoevsky, Kafka, Murakami, C. S. Lewis, Harry Potter rereads, and manga on the side</p><div class="books" aria-hidden="true"><span>Dostoevsky</span><span>Kafka</span><span>Murakami</span><span>C. S. Lewis</span><span>Harry Potter</span><span>Fiction</span></div></div><span class="st3">READY</span></div>
-      <div class="tk"><code>Task_Anime</code><div><p>Watching anime</p><div class="ep" aria-hidden="true"><span><i></i></span><em>next episode</em></div></div><span class="st3">READY</span></div>
-      <div class="tk"><code>Task_Guitar</code><div><p>Playing guitar</p><svg class="gtr" viewBox="0 0 220 44" aria-hidden="true"><line x1="4" x2="214" y1="6.0" y2="6.0" stroke-width="2.2"/><line x1="4" x2="214" y1="12.4" y2="12.4" stroke-width="1.9"/><line x1="4" x2="214" y1="18.8" y2="18.8" stroke-width="1.6"/><line x1="4" x2="214" y1="25.2" y2="25.2" stroke-width="1.3"/><line x1="4" x2="214" y1="31.6" y2="31.6" stroke-width="1.0"/><line x1="4" x2="214" y1="38.0" y2="38.0" stroke-width="0.7"/></svg></div><span class="st3">READY</span></div>
-      <div class="tk"><code>Task_Gym</code><div><p>Lifting at the gym</p><svg class="bb" viewBox="0 0 120 40" aria-hidden="true"><g><rect x="6" y="18" width="108" height="4" rx="2"/><rect x="14" y="8" width="8" height="24" rx="2"/><rect x="24" y="12" width="6" height="16" rx="2"/><rect x="98" y="8" width="8" height="24" rx="2"/><rect x="90" y="12" width="6" height="16" rx="2"/></g></svg></div><span class="st3">READY</span></div>
-      </div>
+    <p class="lede">The things that keep me running outside work. Hover or tap a card.</p>
+    <div class="desk" id="desk">
+      <article class="tk sk travel" tabindex="0"><h3>Travel</h3><p>New countries, and always planning the next one</p><div class="stamps"><span style="--d:0.00s">Thailand</span><span style="--d:0.07s">Germany</span><span style="--d:0.14s">Switzerland</span><span style="--d:0.21s">Hungary</span><span style="--d:0.28s">Poland</span><span style="--d:0.35s">France</span><span style="--d:0.42s">Luxembourg</span><span style="--d:0.49s">Belgium</span><span style="--d:0.56s">Spain</span><span style="--d:0.63s">Italy</span><span style="--d:0.70s">Croatia</span><span style="--d:0.77s">Netherlands</span><span style="--d:0.84s">Sweden</span><span style="--d:0.91s">Norway</span><span style="--d:0.98s">Denmark</span><span style="--d:1.05s">UAE</span><span style="--d:1.12s">India</span><span style="--d:1.19s">Romania</span><span style="--d:1.26s">Serbia</span><span style="--d:1.33s">Slovakia</span><span style="--d:1.40s">Slovenia</span><span style="--d:1.47s">Austria</span><span style="--d:1.54s">Vatican City</span><span style="--d:1.61s">Czech Republic</span></div></article>
+      <article class="tk sk read" tabindex="0"><h3>Books</h3><p>Dostoevsky, Kafka, Murakami, C. S. Lewis, Harry Potter rereads, and manga on the side</p><div class="books" aria-hidden="true"><span>Dostoevsky</span><span>Kafka</span><span>Murakami</span><span>C. S. Lewis</span><span>Harry Potter</span><span>Fiction</span></div></article>
+      <article class="tk sk music" tabindex="0"><h3>Loud music</h3><p>Rock, heavy metal, techno and EDM</p><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></article>
+      <article class="tk sk guitar" tabindex="0"><h3>Guitar</h3><p>Playing guitar</p><svg class="gtr" viewBox="0 0 220 44" aria-hidden="true"><line x1="4" x2="214" y1="6.0" y2="6.0" stroke-width="2.2"/><line x1="4" x2="214" y1="12.4" y2="12.4" stroke-width="1.9"/><line x1="4" x2="214" y1="18.8" y2="18.8" stroke-width="1.6"/><line x1="4" x2="214" y1="25.2" y2="25.2" stroke-width="1.3"/><line x1="4" x2="214" y1="31.6" y2="31.6" stroke-width="1.0"/><line x1="4" x2="214" y1="38.0" y2="38.0" stroke-width="0.7"/></svg></article>
+      <article class="tk sk play" tabindex="0"><h3>Games</h3><p>Story games and RPGs on the PS5, Pokémon GO on the way</p><div class="xp" aria-hidden="true"><b>XP</b><span><i></i></span><em>side quests first</em></div></article>
+      <article class="tk sk gym" tabindex="0"><h3>Gym</h3><p>Lifting at the gym</p><svg class="bb" viewBox="0 0 120 40" aria-hidden="true"><g><rect x="6" y="18" width="108" height="4" rx="2"/><rect x="14" y="8" width="8" height="24" rx="2"/><rect x="24" y="12" width="6" height="16" rx="2"/><rect x="98" y="8" width="8" height="24" rx="2"/><rect x="90" y="12" width="6" height="16" rx="2"/></g></svg></article>
+      <article class="tk sk anime" tabindex="0"><h3>Anime</h3><p>Watching anime</p><div class="ep" aria-hidden="true"><span><i></i></span><em>next episode</em></div></article>
     </div>
     <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
   </div>
@@ -970,28 +954,16 @@ cds.forEach((c,i)=>c.querySelector('.hd').onclick=()=>{
   if(!was){c.classList.add('open');c.querySelector('.hd').setAttribute('aria-expanded','true');c.querySelector('.bd').hidden=false;}
 });
 
-/* ---------- off the clock wheel ---------- */
-const tks=[...document.querySelectorAll('#sched .tk')], wds=[...document.querySelectorAll('#wheel .wd')], whg=document.getElementById('wheel');
-const SL=360/tks.length;
-let rot=0, shown=0, spinRaf=0, cur=-1, tn=0, tmr=null;
-function land(i,turns){
-  const target=((-i*SL)%360+360)%360, now=((rot%360)+360)%360;
-  rot+=((target-now)+360)%360+360*turns;
-  const from=shown, to=rot, dur=reduce?0:(turns?1100:600), t0=performance.now();
-  cancelAnimationFrame(spinRaf);
-  const step=now=>{const k=dur?Math.min(1,(now-t0)/dur):1, e=1-(1-k)**3; shown=from+(to-from)*e; whg.setAttribute('transform',`rotate(${shown})`); if(k<1)spinRaf=requestAnimationFrame(step);};
-  spinRaf=requestAnimationFrame(step);
-  cur=i;
-  setTimeout(()=>{
-    tks.forEach((t,k)=>{t.classList.toggle('run',k===i);t.querySelector('.st3').textContent=k===i?'RUNNING':'READY';});
-    wds.forEach((w,k)=>w.classList.toggle('on',k===i));
-    document.getElementById('tick').textContent='tick '+(tn++);
-  },reduce?0:(turns?1100:600));
-}
-function auto(){clearInterval(tmr);if(!reduce)tmr=setInterval(()=>land((cur+1)%tks.length,0),3600);}
-wds.forEach((w,k)=>{const go=()=>{land(k,1);auto();};w.onclick=go;w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
-document.getElementById('spinb').onclick=()=>{let k;do{k=Math.floor(Math.random()*tks.length);}while(k===cur);land(k,3);auto();};
-land(0,0);auto();
+/* ---------- off the clock desk ---------- */
+const sks=[...document.querySelectorAll('#desk .sk')];
+let sk=0, held=null;
+function lift(i){sks.forEach((c,k)=>c.classList.toggle('run',k===i));}
+sks.forEach((c,k)=>{
+  const on=()=>{held=k;sk=k;lift(k);}, off=()=>{held=null;};
+  c.onmouseenter=on;c.onmouseleave=off;c.onfocus=on;c.onblur=off;c.onclick=on;
+});
+if(!reduce)setInterval(()=>{if(held===null){sk=(sk+1)%sks.length;lift(sk);}},3200);
+lift(0);
 
 /* ---------- measured boot: SHA-256 of each section's text ---------- */
 const secs=[...document.querySelectorAll('[data-measure]')];
