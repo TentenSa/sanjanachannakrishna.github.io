@@ -493,86 +493,113 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 </section>
 
 <style>
-.now{margin-top:28px;border:2px solid var(--red);border-radius:12px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,40px)}
-.now .when{font:500 14px 'IBM Plex Mono',monospace;color:var(--red)}
-.now h3{font-size:clamp(26px,3vw,34px);margin-top:8px}
-.now .sub{color:var(--mute);margin:10px 0 0;font-size:15px}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.cols h4{margin:0 0 6px;font:600 15px 'IBM Plex Sans',sans-serif;color:var(--mute)}
-.cols ul{margin:0;padding-left:18px;font-size:15px}
-.cols li{margin-bottom:6px}
-.steps2{margin-top:28px;display:grid;gap:0;border-top:2px solid var(--ink)}
-.stp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:clamp(16px,3vw,32px);padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
-.stp .when{font:500 13px 'IBM Plex Mono',monospace;color:var(--mute)}
-.stp h3{font-size:22px;margin-top:4px}
-.stp ul{margin:0;padding-left:18px;font-size:15px}
-.stp li{margin-bottom:4px}
+.deck{margin-top:28px;display:grid}
+.cd{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 14px 30px -18px rgba(16,34,59,.55);margin-top:-12px;transition:border-color .3s}
+.cd:nth-child(1){z-index:1;margin-top:0}
+.cd:nth-child(2){z-index:2;margin-left:clamp(0px,2.5vw,32px);background:light-dark(#f7f9fc,#0e1a2b)}
+.cd:nth-child(3){z-index:3;margin-left:clamp(0px,5vw,64px);background:light-dark(#eff4fa,#102035)}
+.cd:nth-child(4){z-index:4;margin-left:clamp(0px,7.5vw,96px);background:light-dark(#e7eef7,#12253e)}
+.cd.open{border:2px solid var(--red)}
+.hd{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,13em) 24px;gap:16px;align-items:center;padding:20px 22px;min-height:44px}
+.hd:focus-visible{outline:3px solid var(--red);outline-offset:-3px;border-radius:14px}
+.hd .when{display:block;font:500 13px 'IBM Plex Mono',monospace;color:var(--mute)}
+.cd.open .hd .when{color:var(--red)}
+.hd h3{font-size:clamp(20px,2.2vw,26px);margin-top:4px}
+.cd:first-child .hd h3{font-size:clamp(24px,2.8vw,32px)}
+.hd .chev{font:600 20px 'IBM Plex Mono',monospace;color:var(--mute);transition:transform .3s;text-align:center}
+.cd.open .chev{transform:rotate(45deg);color:var(--red)}
 .sc2 small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
-.sc2 .bar{height:10px;border-radius:5px;background:var(--tint)}
+.sc2,.sc2 small{display:block}
+.sc2 .bar{display:block;height:10px;border-radius:5px;background:light-dark(#dbe4ef,#1c2f4a)}
 .sc2 .bar i{display:block;height:100%;border-radius:5px;background:var(--bp)}
 :root[data-theme=dark] .sc2 .bar i{background:#8fb6ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sc2 .bar i{background:#8fb6ff}}
+.bd{padding:0 22px 24px}
+.bd[hidden]{display:none}
+.bd .sub{color:var(--mute);margin:0 0 16px;font-size:15px;max-width:70ch}
+.bd ul{margin:0;padding-left:18px;font-size:15px;max-width:75ch}
+.bd li{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cols h4{margin:0 0 6px;font:600 15px 'IBM Plex Sans',sans-serif;color:var(--mute)}
 .off{margin-top:28px;color:var(--mute)}
-@media(max-width:860px){.now,.stp{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hd{grid-template-columns:minmax(0,1fr) 24px}.hd .sc2{grid-column:1;grid-row:2}.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="log" class="band" data-measure>
   <div class="in">
     <h2>From features to a portfolio</h2>
-    <p class="lede">Each step widened the scope: from shipping features on one ECU, to the safety and security architecture behind them, to memory architecture and security sign-off across a portfolio of OEM programmes. All at Robert Bosch Global Software Technologies, Bengaluru.</p>
-    <article class="now">
-      <div>
-        <span class="when">Now · 2025 to present</span>
-        <h3>Lead Software Engineer and ISO/SAE 21434 Project Security Manager</h3>
-        <p class="sub">Cybersecurity subject matter expert for the powertrain transmission controls business unit. Project Security Manager since 2024, Lead since 2025.</p>
-      </div>
-      <div class="cols">
-        <div>
-          <h4>Memory and boot</h4>
+    <p class="lede">Each step widened the scope: from shipping features on one ECU, to the safety and security architecture behind them, to memory architecture and security sign-off across a portfolio of OEM programmes. All at Robert Bosch Global Software Technologies, Bengaluru. Open any card.</p>
+    <div class="deck" id="deck">
+      <article class="cd open">
+        <button class="hd" aria-expanded="true" aria-controls="b0" id="h0">
+          <span><span class="when">Now · 2025 to present</span><h3>Lead Software Engineer and ISO/SAE 21434 Project Security Manager</h3></span>
+          <span class="sc2"><small>Scope: portfolio and regulation</small><span class="bar"><i style="width:100%"></i></span></span>
+          <span class="chev" aria-hidden="true">+</span>
+        </button>
+        <div class="bd" id="b0">
+          <p class="sub">Cybersecurity subject matter expert for the powertrain transmission controls business unit. Project Security Manager since 2024, Lead since 2025.</p>
+          <div class="cols">
+            <div>
+              <h4>Memory and boot</h4>
+              <ul>
+                <li>NVM architecture across seven OEM programmes on AURIX TC3xx, and now TRAVEO T2G</li>
+                <li>Flash architecture reviews: sector allocation, HSM and boot memory, single and dual bank; alignment and checksum errors caught before end-of-line programming</li>
+                <li>Multicore start-up for a next-generation AURIX platform</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Security and regulation, as business unit SME</h4>
+              <ul>
+                <li>Full ISO/SAE 21434 work products on three programmes, from Cybersecurity Plan to Security BOM</li>
+                <li>1,200+ powertrain regulatory entries reviewed for relevance: UNECE R155/R156, AIS 189/190, GB/T, UK PSTI</li>
+                <li>EU Cyber Resilience Act and AI Act assessments for connected vehicles</li>
+                <li>Built SecureAsk so engineers can ask about R155/R156, ISO/SAE 21434, AIS 189/190 and GB/T in plain language, with answers grounded in the source text</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="cd">
+        <button class="hd" aria-expanded="false" aria-controls="b1" id="h1">
+          <span><span class="when">2023 to 2024 · 13 months in Budapest</span><h3>Product cybersecurity expert, on site</h3></span>
+          <span class="sc2"><small>Scope: business unit security</small><span class="bar"><i style="width:75%"></i></span></span>
+          <span class="chev" aria-hidden="true">+</span>
+        </button>
+        <div class="bd" id="b1" hidden>
           <ul>
-            <li>NVM architecture across seven OEM programmes on AURIX TC3xx, and now TRAVEO T2G</li>
-            <li>Flash architecture reviews: sector allocation, HSM and boot memory, single and dual bank; alignment and checksum errors caught before end-of-line programming</li>
-            <li>Multicore start-up for a next-generation AURIX platform</li>
+            <li>Cybersecurity liaison between the India and Hungary engineering teams</li>
+            <li>ISO/SAE 21434 work products for powertrain programmes across EU and Asia markets</li>
+            <li>TARA kept current across 30+ change requests per release</li>
           </ul>
         </div>
-        <div>
-          <h4>Security and regulation, as business unit SME</h4>
+      </article>
+      <article class="cd">
+        <button class="hd" aria-expanded="false" aria-controls="b2" id="h2">
+          <span><span class="when">2021 to 2024</span><h3>Senior Software Engineer</h3></span>
+          <span class="sc2"><small>Scope: safety and security architecture</small><span class="bar"><i style="width:50%"></i></span></span>
+          <span class="chev" aria-hidden="true">+</span>
+        </button>
+        <div class="bd" id="b2" hidden>
           <ul>
-            <li>Full ISO/SAE 21434 work products on three programmes, from Cybersecurity Plan to Security BOM</li>
-            <li>1,200+ powertrain regulatory entries reviewed for relevance: UNECE R155/R156, AIS 189/190, GB/T, UK PSTI</li>
-            <li>EU Cyber Resilience Act and AI Act assessments for connected vehicles</li>
-            <li>Built SecureAsk so engineers can ask about R155/R156, ISO/SAE 21434, AIS 189/190 and GB/T in plain language, with answers grounded in the source text</li>
+            <li>ASIL D downgrade protection designed, now the group's reference architecture</li>
+            <li>FMEA, FTA and software safety analysis with ASIL decomposition for boot changes</li>
+            <li>ASPICE work products picked as assessment samples and defended to the assessors</li>
+            <li>Flash write handling in BSW and bootloader; seed-key secure access in the bootloader</li>
           </ul>
         </div>
-      </div>
-    </article>
-    <div class="steps2">
-      <div class="stp">
-        <div><span class="when">2023 to 2024 · 13 months in Budapest</span><h3>Product cybersecurity expert, on site</h3></div>
-        <ul>
-          <li>Cybersecurity liaison between the India and Hungary engineering teams</li>
-          <li>ISO/SAE 21434 work products for powertrain programmes across EU and Asia markets</li>
-          <li>TARA kept current across 30+ change requests per release</li>
-        </ul>
-        <div class="sc2"><small>Scope: business unit security</small><div class="bar"><i style="width:75%"></i></div></div>
-      </div>
-      <div class="stp">
-        <div><span class="when">2021 to 2024</span><h3>Senior Software Engineer</h3></div>
-        <ul>
-          <li>ASIL D downgrade protection designed, now the group's reference architecture</li>
-          <li>FMEA, FTA and software safety analysis with ASIL decomposition for boot changes</li>
-          <li>ASPICE work products picked as assessment samples and defended to the assessors</li>
-          <li>Flash write handling in BSW and bootloader; seed-key secure access in the bootloader</li>
-        </ul>
-        <div class="sc2"><small>Scope: safety and security architecture</small><div class="bar"><i style="width:50%"></i></div></div>
-      </div>
-      <div class="stp">
-        <div><span class="when">2018 to 2021</span><h3>Associate Software Engineer</h3></div>
-        <ul>
-          <li>Starter control, memory management and safety-critical features for a production European OEM programme at ASPICE Level 2</li>
-          <li>Test automation strategy for safety-critical features across concurrent ECU projects</li>
-        </ul>
-        <div class="sc2"><small>Scope: features on one ECU</small><div class="bar"><i style="width:25%"></i></div></div>
-      </div>
+      </article>
+      <article class="cd">
+        <button class="hd" aria-expanded="false" aria-controls="b3" id="h3">
+          <span><span class="when">2018 to 2021</span><h3>Associate Software Engineer</h3></span>
+          <span class="sc2"><small>Scope: features on one ECU</small><span class="bar"><i style="width:25%"></i></span></span>
+          <span class="chev" aria-hidden="true">+</span>
+        </button>
+        <div class="bd" id="b3" hidden>
+          <ul>
+            <li>Starter control, memory management and safety-critical features for a production European OEM programme at ASPICE Level 2</li>
+            <li>Test automation strategy for safety-critical features across concurrent ECU projects</li>
+          </ul>
+        </div>
+      </article>
     </div>
     <p class="off">Off the clock: a PS5, a slow anime rotation, manga, and a long-running Pokémon Vortex team.</p>
     <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
@@ -835,6 +862,14 @@ const G=[
  ['EU AI Act, CRA','Assessed for connected vehicle categories M and N, down to feature requirements','European Union']
 ];
 document.getElementById('rg').innerHTML=G.map(([a,b,c])=>`<div><b>${a}</b><span><em>${c}</em>${b}</span></div>`).join('');
+
+/* ---------- career deck ---------- */
+const cds=[...document.querySelectorAll('#deck .cd')];
+cds.forEach((c,i)=>c.querySelector('.hd').onclick=()=>{
+  const was=c.classList.contains('open');
+  cds.forEach(d=>{d.classList.remove('open');d.querySelector('.hd').setAttribute('aria-expanded','false');d.querySelector('.bd').hidden=true;});
+  if(!was){c.classList.add('open');c.querySelector('.hd').setAttribute('aria-expanded','true');c.querySelector('.bd').hidden=false;}
+});
 
 /* ---------- measured boot: SHA-256 of each section's text ---------- */
 const secs=[...document.querySelectorAll('[data-measure]')];
