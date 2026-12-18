@@ -6,7 +6,7 @@
 <title>Sanjana Channakrishna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bp:#133c72;--bp2:#0e2f5c;--paper:light-dark(#ffffff,#0b1523);--tint:light-dark(#eef3f9,#101e31);--ink:light-dark(#0f1a2a,#e7edf6);--mute:light-dark(#4b5b72,#9fb1c8);--line:light-dark(#d3dce8,#223450);--red:#e5383b;--wire:rgba(255,255,255,.82)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -607,33 +607,43 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 
 <style>
 #off{background:var(--tint)}
-.desk{margin-top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 18px;padding:26px 8px 8px}
-.sk{position:relative;display:block;padding:26px 20px 20px;border-radius:6px;background:#fffdf7;color:#14202f;box-shadow:0 10px 22px -12px rgba(13,27,46,.55);transform:rotate(var(--r)) translateY(var(--y,0));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:pointer;outline:none}
-.sk::before{content:"";position:absolute;top:-11px;left:50%;width:78px;height:22px;transform:translateX(-50%) rotate(calc(var(--r) * -2));background:rgba(229,215,170,.75);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.sk:hover,.sk:focus-visible,.sk.run{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:0 24px 40px -18px rgba(13,27,46,.7);z-index:5}
-.sk:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-.sk h3{font:700 30px/1 'Caveat','IBM Plex Sans Condensed',cursive;margin:0 0 6px;color:#14202f}
+#off{background-color:var(--bp);color:#fff;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px}
+#off .lede{color:rgba(255,255,255,.85)}
+#off .hash,#off .hash b{color:rgba(255,255,255,.85)}
+.desk{margin-top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 18px;padding:18px 8px 8px}
+.sk{position:relative;display:block;padding:22px 20px 20px;border-radius:4px;background:#fff;color:#0f1a2a;border:1.5px solid #c9d6e8;box-shadow:0 12px 24px -14px rgba(0,0,0,.6);transform:rotate(var(--r)) translateY(var(--y,0));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;cursor:pointer;outline:none}
+.sk::before{content:"";position:absolute;top:8px;left:8px;width:9px;height:9px;border-radius:50%;border:1.5px solid #9fb1c8}
+.sk::after{content:attr(data-ref);position:absolute;top:8px;right:10px;font:600 13px 'IBM Plex Mono',monospace;color:#7f93ad;letter-spacing:.02em}
+.sk:hover,.sk:focus-visible,.sk.run{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:0 26px 40px -18px rgba(0,0,0,.7);border-color:var(--red);z-index:5}
+.sk:hover::after,.sk.run::after,.sk:focus-visible::after{color:var(--red)}
+.sk:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.sk h3{font:700 24px/1.1 'IBM Plex Sans Condensed',sans-serif;margin:6px 0 6px;color:#0f1a2a}
 .sk p{margin:0;font-size:15px;color:#3a4658}
-.sk.travel{grid-column:span 7;--r:-1.6deg}
-.sk.read{grid-column:span 5;--r:2.2deg;background:#fff3d6}
-.sk.music{grid-column:span 4;--r:-2.4deg;background:#ffe9ea}
-.sk.guitar{grid-column:span 4;--r:1.6deg;background:#e6f0ff;--y:-6px}
-.sk.play{grid-column:span 4;--r:-1.4deg;background:#eaf7f1}
-.sk.gym{grid-column:span 5;--r:1.4deg;background:#f1ecff}
-.sk.anime{grid-column:span 7;--r:-1.2deg;background:#ffeef6}
-.desk .stamps span{color:#c8282b;border-color:#c8282b}
-.desk .stamps span:nth-child(3n+2){color:#1f4f96;border-color:#1f4f96}
-.desk .stamps span:nth-child(3n){color:#a25f00;border-color:#a25f00}
-.desk .eq i{background:#e5383b}
-.desk .xp,.desk .ep{color:#5a6a80}
-.desk .xp b{color:#a25f00}
-.desk .xp span,.desk .ep span{background:#dfe5ee}
-.desk .xp i{background:#e39b2b}
-.desk .ep i{background:#3a6fc4}
-.desk .books span{color:#14202f}
-.desk .gtr line{stroke:#3a4658}
-.desk .bb rect{fill:#3a4658}
-.desk .bb rect:nth-child(n+2){fill:#e5383b}
+.sk.travel{grid-column:span 7;--r:-1.4deg}
+.sk.read{grid-column:span 5;--r:1.8deg}
+.sk.music{grid-column:span 4;--r:-2deg}
+.sk.guitar{grid-column:span 4;--r:1.4deg;--y:-6px}
+.sk.play{grid-column:span 4;--r:-1.2deg}
+.sk.gym{grid-column:span 5;--r:1.2deg}
+.sk.anime{grid-column:span 7;--r:-1deg}
+#desk .stamps span{color:#c8282b;border-color:#c8282b}
+#desk .stamps span:nth-child(2n){color:#133c72;border-color:#133c72;border-radius:12px}
+#desk .stamps span:nth-child(3n){border-style:dashed}
+#desk .eq i{background:#e5383b}
+#desk .xp,#desk .ep{color:#5a6a80}
+#desk .xp b{color:#e5383b}
+#desk .xp span,#desk .ep span{background:#e3e9f1}
+#desk .xp i,#desk .ep i{background:#133c72}
+#desk .books span{color:#0f1a2a}
+#desk .books span:nth-child(1){background:#133c72;color:#fff}
+#desk .books span:nth-child(2){background:#8fb6ff}
+#desk .books span:nth-child(3){background:#e5383b;color:#fff}
+#desk .books span:nth-child(4){background:#c9d6e8}
+#desk .books span:nth-child(5){background:#1d4f8e;color:#fff}
+#desk .books span:nth-child(6){background:#ff9a9c}
+#desk .gtr line{stroke:#3a4658}
+#desk .bb rect{fill:#3a4658}
+#desk .bb rect:nth-child(n+2){fill:#e5383b}
 @media(max-width:860px){.desk{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.desk .sk{grid-column:span 1;grid-row:auto}.desk .sk.travel{grid-column:span 2}}
 @media(max-width:420px){.desk{grid-template-columns:minmax(0,1fr)}.desk .sk.travel{grid-column:auto}}
 .eq{display:flex;gap:3px;align-items:flex-end;height:16px}
@@ -677,13 +687,13 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
     <h2>Off the clock</h2>
     <p class="lede">The things that keep me running outside work. Hover or tap a card.</p>
     <div class="desk" id="desk">
-      <article class="tk sk travel" tabindex="0"><h3>Travel</h3><p>New countries, and always planning the next one</p><div class="stamps"><span style="--d:0.00s">Thailand</span><span style="--d:0.07s">Germany</span><span style="--d:0.14s">Switzerland</span><span style="--d:0.21s">Hungary</span><span style="--d:0.28s">Poland</span><span style="--d:0.35s">France</span><span style="--d:0.42s">Luxembourg</span><span style="--d:0.49s">Belgium</span><span style="--d:0.56s">Spain</span><span style="--d:0.63s">Italy</span><span style="--d:0.70s">Croatia</span><span style="--d:0.77s">Netherlands</span><span style="--d:0.84s">Sweden</span><span style="--d:0.91s">Norway</span><span style="--d:0.98s">Denmark</span><span style="--d:1.05s">UAE</span><span style="--d:1.12s">India</span><span style="--d:1.19s">Romania</span><span style="--d:1.26s">Serbia</span><span style="--d:1.33s">Slovakia</span><span style="--d:1.40s">Slovenia</span><span style="--d:1.47s">Austria</span><span style="--d:1.54s">Vatican City</span><span style="--d:1.61s">Czech Republic</span></div></article>
-      <article class="tk sk read" tabindex="0"><h3>Books</h3><p>Dostoevsky, Kafka, Murakami, C. S. Lewis, Harry Potter rereads, and manga on the side</p><div class="books" aria-hidden="true"><span>Dostoevsky</span><span>Kafka</span><span>Murakami</span><span>C. S. Lewis</span><span>Harry Potter</span><span>Fiction</span></div></article>
-      <article class="tk sk music" tabindex="0"><h3>Loud music</h3><p>Rock, heavy metal, techno and EDM</p><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></article>
-      <article class="tk sk guitar" tabindex="0"><h3>Guitar</h3><p>Playing guitar</p><svg class="gtr" viewBox="0 0 220 44" aria-hidden="true"><line x1="4" x2="214" y1="6.0" y2="6.0" stroke-width="2.2"/><line x1="4" x2="214" y1="12.4" y2="12.4" stroke-width="1.9"/><line x1="4" x2="214" y1="18.8" y2="18.8" stroke-width="1.6"/><line x1="4" x2="214" y1="25.2" y2="25.2" stroke-width="1.3"/><line x1="4" x2="214" y1="31.6" y2="31.6" stroke-width="1.0"/><line x1="4" x2="214" y1="38.0" y2="38.0" stroke-width="0.7"/></svg></article>
-      <article class="tk sk play" tabindex="0"><h3>Games</h3><p>Story games and RPGs on the PS5, Pokémon GO on the way</p><div class="xp" aria-hidden="true"><b>XP</b><span><i></i></span><em>side quests first</em></div></article>
-      <article class="tk sk gym" tabindex="0"><h3>Gym</h3><p>Lifting at the gym</p><svg class="bb" viewBox="0 0 120 40" aria-hidden="true"><g><rect x="6" y="18" width="108" height="4" rx="2"/><rect x="14" y="8" width="8" height="24" rx="2"/><rect x="24" y="12" width="6" height="16" rx="2"/><rect x="98" y="8" width="8" height="24" rx="2"/><rect x="90" y="12" width="6" height="16" rx="2"/></g></svg></article>
-      <article class="tk sk anime" tabindex="0"><h3>Anime</h3><p>Watching anime</p><div class="ep" aria-hidden="true"><span><i></i></span><em>next episode</em></div></article>
+      <article class="tk sk travel" tabindex="0" data-ref="U1"><h3>Travel</h3><p>New countries, and always planning the next one</p><div class="stamps"><span style="--d:0.00s">Thailand</span><span style="--d:0.07s">Germany</span><span style="--d:0.14s">Switzerland</span><span style="--d:0.21s">Hungary</span><span style="--d:0.28s">Poland</span><span style="--d:0.35s">France</span><span style="--d:0.42s">Luxembourg</span><span style="--d:0.49s">Belgium</span><span style="--d:0.56s">Spain</span><span style="--d:0.63s">Italy</span><span style="--d:0.70s">Croatia</span><span style="--d:0.77s">Netherlands</span><span style="--d:0.84s">Sweden</span><span style="--d:0.91s">Norway</span><span style="--d:0.98s">Denmark</span><span style="--d:1.05s">UAE</span><span style="--d:1.12s">India</span><span style="--d:1.19s">Romania</span><span style="--d:1.26s">Serbia</span><span style="--d:1.33s">Slovakia</span><span style="--d:1.40s">Slovenia</span><span style="--d:1.47s">Austria</span><span style="--d:1.54s">Vatican City</span><span style="--d:1.61s">Czech Republic</span></div></article>
+      <article class="tk sk read" tabindex="0" data-ref="U2"><h3>Books</h3><p>Dostoevsky, Kafka, Murakami, C. S. Lewis, Harry Potter rereads, and manga on the side</p><div class="books" aria-hidden="true"><span>Dostoevsky</span><span>Kafka</span><span>Murakami</span><span>C. S. Lewis</span><span>Harry Potter</span><span>Fiction</span></div></article>
+      <article class="tk sk music" tabindex="0" data-ref="J1"><h3>Loud music</h3><p>Rock, heavy metal, techno and EDM</p><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></article>
+      <article class="tk sk guitar" tabindex="0" data-ref="J2"><h3>Guitar</h3><p>Playing guitar</p><svg class="gtr" viewBox="0 0 220 44" aria-hidden="true"><line x1="4" x2="214" y1="6.0" y2="6.0" stroke-width="2.2"/><line x1="4" x2="214" y1="12.4" y2="12.4" stroke-width="1.9"/><line x1="4" x2="214" y1="18.8" y2="18.8" stroke-width="1.6"/><line x1="4" x2="214" y1="25.2" y2="25.2" stroke-width="1.3"/><line x1="4" x2="214" y1="31.6" y2="31.6" stroke-width="1.0"/><line x1="4" x2="214" y1="38.0" y2="38.0" stroke-width="0.7"/></svg></article>
+      <article class="tk sk play" tabindex="0" data-ref="U3"><h3>Games</h3><p>Story games and RPGs on the PS5, Pokémon GO on the way</p><div class="xp" aria-hidden="true"><b>XP</b><span><i></i></span><em>side quests first</em></div></article>
+      <article class="tk sk gym" tabindex="0" data-ref="Q1"><h3>Gym</h3><p>Lifting at the gym</p><svg class="bb" viewBox="0 0 120 40" aria-hidden="true"><g><rect x="6" y="18" width="108" height="4" rx="2"/><rect x="14" y="8" width="8" height="24" rx="2"/><rect x="24" y="12" width="6" height="16" rx="2"/><rect x="98" y="8" width="8" height="24" rx="2"/><rect x="90" y="12" width="6" height="16" rx="2"/></g></svg></article>
+      <article class="tk sk anime" tabindex="0" data-ref="D1"><h3>Anime</h3><p>Watching anime</p><div class="ep" aria-hidden="true"><span><i></i></span><em>next episode</em></div></article>
     </div>
     <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
   </div>
