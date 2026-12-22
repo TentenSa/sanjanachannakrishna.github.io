@@ -76,6 +76,36 @@ nav :focus-visible,#boot :focus-visible,#startup :focus-visible,#contact :focus-
 a.skip{position:absolute;left:12px;top:-60px;z-index:20;background:#fff;color:#0f1a2a;padding:10px 14px;border-radius:6px;font-weight:600}
 a.skip:focus{top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{
+:root{color-scheme:light!important}
+*,*::before,*::after{animation:none!important;transition:none!important}
+nav,.skip,.sr,.ctl,.sw,.sc,.tg,.lk .ctl,#dpz,.chev{display:none!important}
+html,body{height:auto!important}
+.band{padding-block:16px}
+footer{margin-top:16px!important}
+#boot,#startup,#recent,#contact,#off{background:#fff!important;background-image:none!important}
+#boot *,#startup *,#recent *,#contact *,#off h2,#off .lede{color:#0f1a2a!important}
+.hash,.hash b{color:#4b5b72!important}.hash i{color:#b42326!important}
+#recent .iss dt{color:#b42326!important}
+#recent .iss article{background:#f4f7fb!important;border-color:#c9d6e8!important}
+#recent .st2{border-color:#4b5b72!important}
+.chip svg>rect{fill:#f4f7fb!important;stroke:#5a6a80!important}
+#pins{stroke:#5a6a80!important}.chip svg>text{fill:#4b5b72!important}
+.blk rect{fill:#fff!important;stroke:#133c72!important}.blk text{fill:#0f1a2a!important}.blk .s{fill:#4b5b72!important}
+.blk.done rect{fill:#dbe4ef!important}.blk.on rect{fill:#e5383b!important}.blk.on text{fill:#fff!important}
+#trace{stroke:#0f1a2a!important}
+.steps li{color:#0f1a2a!important;background:none!important}
+.trk2{background:#e9eef5!important}.br.rst{background:repeating-linear-gradient(135deg,#c9d6e8 0 6px,transparent 6px 12px)!important}
+.out .res{border-color:#e5383b!important}
+.gh{background:#f4f7fb!important}.gh,.gh h4,.ops code,.lg{color:#0f1a2a!important}.gh .note{color:#4b5b72!important}
+.cl a{border-color:#0f1a2a!important;background:none!important}
+.cl a::after,.rp h3 a::after{content:" (" attr(href) ")";font-size:12px;font-weight:400}
+.bd[hidden]{display:block!important}
+.cd{margin-left:0!important;box-shadow:none!important}
+.sk{transform:none!important;box-shadow:none!important}
+.cd,.sk,.iss article,.rp article,.rg div,.lk,.tr,.fw,.out,.how li,.real,.own div{break-inside:avoid}
+h2{break-after:avoid}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -1098,6 +1128,16 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{
   cancelAnimationFrame(raf);if(dir)run(dir);
   dSync();
 });
+
+/* ---------- print: every demo in its finished state ---------- */
+addEventListener('beforeprint',()=>{
+  stopBoot();show(S.length-1);
+  clearTimeout(sAuto);mode('ser');
+  if(ft.length){ft.forEach(clearTimeout);ft=[];}frame(FS.ok[FS.ok.length-1]);
+  cancelAnimationFrame(raf);prog=1;dir=1;cc.ink='#0f1a2a';cc.mute='#4b5b72';draw(1);st.textContent='691 of 691 placed · 0 in .unspecified';
+  tset(true);lift(-1);
+});
+addEventListener('afterprint',()=>{cols();draw(prog);});
 
 /* ---------- measured boot: SHA-256 of each section's text ---------- */
 const secs=[...document.querySelectorAll('[data-measure]')];
