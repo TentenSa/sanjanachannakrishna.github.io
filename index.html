@@ -82,6 +82,11 @@ nav :focus-visible,#boot :focus-visible,#startup :focus-visible,#contact :focus-
 a.skip{position:absolute;left:12px;top:-60px;z-index:20;background:#fff;color:#0f1a2a;padding:10px 14px;border-radius:6px;font-weight:600}
 a.skip:focus{top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html:not(.js) :is(.ctl,.sw,.sc,.tg,#dpz,.chev,.hash,.hn,#meas,#lstat,#fmsg){display:none!important}
+html:not(.js) .bd[hidden]{display:block!important}
+html:not(.js) .cd{margin-left:0!important}
+html:not(.js) .sk{transform:none!important}
+.cvf{display:block;padding:24px;font-size:14px;color:var(--mute)}
 @media print{
 :root{color-scheme:light!important}
 *,*::before,*::after{animation:none!important;transition:none!important}
@@ -184,17 +189,17 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
     <div class="chip">
       <svg viewBox="0 0 600 420" role="img" aria-label="Diagram of an AURIX TC3xx style microcontroller showing the blocks involved in secure boot">
         <rect x="20" y="20" width="560" height="380" rx="14" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>
-        <g id="pins" stroke="rgba(255,255,255,.45)" stroke-width="2"></g>
+        <g id="pins" stroke="rgba(255,255,255,.45)" stroke-width="2"><line x1="60" y1="8" x2="60" y2="20"></line><line x1="60" y1="400" x2="60" y2="412"></line><line x1="96" y1="8" x2="96" y2="20"></line><line x1="96" y1="400" x2="96" y2="412"></line><line x1="132" y1="8" x2="132" y2="20"></line><line x1="132" y1="400" x2="132" y2="412"></line><line x1="168" y1="8" x2="168" y2="20"></line><line x1="168" y1="400" x2="168" y2="412"></line><line x1="204" y1="8" x2="204" y2="20"></line><line x1="204" y1="400" x2="204" y2="412"></line><line x1="240" y1="8" x2="240" y2="20"></line><line x1="240" y1="400" x2="240" y2="412"></line><line x1="276" y1="8" x2="276" y2="20"></line><line x1="276" y1="400" x2="276" y2="412"></line><line x1="312" y1="8" x2="312" y2="20"></line><line x1="312" y1="400" x2="312" y2="412"></line><line x1="348" y1="8" x2="348" y2="20"></line><line x1="348" y1="400" x2="348" y2="412"></line><line x1="384" y1="8" x2="384" y2="20"></line><line x1="384" y1="400" x2="384" y2="412"></line><line x1="420" y1="8" x2="420" y2="20"></line><line x1="420" y1="400" x2="420" y2="412"></line><line x1="456" y1="8" x2="456" y2="20"></line><line x1="456" y1="400" x2="456" y2="412"></line><line x1="492" y1="8" x2="492" y2="20"></line><line x1="492" y1="400" x2="492" y2="412"></line><line x1="528" y1="8" x2="528" y2="20"></line><line x1="528" y1="400" x2="528" y2="412"></line><line x1="8" y1="50" x2="20" y2="50"></line><line x1="580" y1="50" x2="592" y2="50"></line><line x1="8" y1="85" x2="20" y2="85"></line><line x1="580" y1="85" x2="592" y2="85"></line><line x1="8" y1="120" x2="20" y2="120"></line><line x1="580" y1="120" x2="592" y2="120"></line><line x1="8" y1="155" x2="20" y2="155"></line><line x1="580" y1="155" x2="592" y2="155"></line><line x1="8" y1="190" x2="20" y2="190"></line><line x1="580" y1="190" x2="592" y2="190"></line><line x1="8" y1="225" x2="20" y2="225"></line><line x1="580" y1="225" x2="592" y2="225"></line><line x1="8" y1="260" x2="20" y2="260"></line><line x1="580" y1="260" x2="592" y2="260"></line><line x1="8" y1="295" x2="20" y2="295"></line><line x1="580" y1="295" x2="592" y2="295"></line><line x1="8" y1="330" x2="20" y2="330"></line><line x1="580" y1="330" x2="592" y2="330"></line><line x1="8" y1="365" x2="20" y2="365"></line><line x1="580" y1="365" x2="592" y2="365"></line></g>
         <rect x="60" y="55" width="480" height="310" rx="6" fill="rgba(4,18,40,.35)" stroke="var(--wire)" stroke-width="1.5"/>
         <text x="72" y="388" fill="rgba(255,255,255,.65)" font-family="IBM Plex Mono,monospace" font-size="11">AURIX TC3xx class MCU, simplified</text>
-        <g id="blocks"></g>
+        <g id="blocks"><g class="blk" id="b-rom"><rect x="80" y="75" width="90" height="50" rx="4"></rect><text x="90" y="97">Boot ROM</text><text class="s" x="90" y="113">SSW</text></g><g class="blk" id="b-cpu0"><rect x="185" y="75" width="105" height="50" rx="4"></rect><text x="195" y="97">CPU0</text><text class="s" x="195" y="113">TriCore</text></g><g class="blk" id="b-cpu1"><rect x="300" y="75" width="105" height="50" rx="4"></rect><text x="310" y="97">CPU1</text><text class="s" x="310" y="113">TriCore</text></g><g class="blk" id="b-cpu2"><rect x="415" y="75" width="105" height="50" rx="4"></rect><text x="425" y="97">CPU2</text><text class="s" x="425" y="113">TriCore</text></g><g class="blk" id="b-sri"><rect x="80" y="140" width="440" height="24" rx="4"></rect><text x="90" y="157">SRI crossbar</text></g><g class="blk" id="b-pf0"><rect x="80" y="180" width="140" height="84" rx="4"></rect><text x="90" y="219">PFLASH0</text><text class="s" x="90" y="235">application</text></g><g class="blk" id="b-pf1"><rect x="230" y="180" width="140" height="84" rx="4"></rect><text x="240" y="219">PFLASH1</text><text class="s" x="240" y="235">update bank</text></g><g class="blk" id="b-hsm"><rect x="380" y="180" width="140" height="84" rx="4"></rect><text x="390" y="219">HSM</text><text class="s" x="390" y="235">secure boot, keys</text></g><g class="blk" id="b-df"><rect x="80" y="278" width="140" height="70" rx="4"></rect><text x="90" y="310">DFLASH</text><text class="s" x="90" y="326">UCB, BMHD, NvM</text></g><g class="blk" id="b-lmu"><rect x="230" y="278" width="140" height="70" rx="4"></rect><text x="240" y="310">LMU RAM</text><text class="s" x="240" y="326">shared data</text></g><g class="blk" id="b-per"><rect x="380" y="278" width="140" height="70" rx="4"></rect><text x="390" y="310">MCAN, QSPI, ADC</text><text class="s" x="390" y="326">peripherals</text></g></g>
         <path id="trace" d="" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="6 6" opacity="0"/>
       </svg>
       <div class="ctl">
         <button class="solid" id="play">Run secure boot</button>
         <button id="stepb">Step</button>
       </div>
-      <ol class="steps" id="steps"></ol>
+      <ol class="steps" id="steps"><li><span class="n">1</span><span>Power-on reset. The boot firmware in ROM (SSW) runs on CPU0; CPU1 and CPU2 stay halted.</span></li><li><span class="n">2</span><span>SSW reads the Boot Mode Headers in the DFLASH configuration sectors to find a valid start address.</span></li><li><span class="n">3</span><span>The HSM starts first and checks the application with a CMAC against a stored reference, using a key that never leaves it. The full signature was checked once, when the image was flashed.</span></li><li><span class="n">4</span><span>Anti-rollback: the image version must not be older than the stored minimum, on both the flashing and the update path.</span></li><li><span class="n">5</span><span>CPU0 runs startup code: stacks, context save areas and RAM initialisation, then C init.</span></li><li><span class="n">6</span><span>CPU0 releases CPU1 and CPU2; each core initialises its own memory partitions.</span></li><li><span class="n">7</span><span>AUTOSAR comes up. NvM restores persisted data from emulated EEPROM in DFLASH. The ECU is now running trusted code with its own memory.</span></li></ol>
     </div>
   </div>
 </section>
@@ -251,7 +256,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
         <div id="lstat" data-live>691 sections in .unspecified</div>
       </div>
       <div>
-        <canvas id="cv" aria-label="Animation of 691 dots moving from an unplaced pool into memory regions"></canvas>
+        <canvas id="cv" aria-label="Animation of 691 dots moving from an unplaced pool into memory regions"><span class="cvf">With JavaScript on, this replays the 691 sections moving from .unspecified into program flash, each core’s scratchpad and LMU.</span></canvas>
         <p class="note">The count is real. How the 691 split across regions is drawn for illustration.</p>
       </div>
     </div>
@@ -296,7 +301,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
       <button id="m-par" aria-pressed="true">Parallel RAM init</button>
       <button id="m-ser" aria-pressed="false">Core-0 serialised: my approach</button>
     </div>
-    <div class="lanes" id="lanes" data-live></div>
+    <div class="lanes" id="lanes" data-live><div class="ln"><b>CPU0</b><div class="trk2"><span class="br k0" title="init RAM0" style="left:0%;width:18%;animation-delay:0.00s">init RAM0</span><span class="br f" title="release" style="left:18%;width:6%;animation-delay:0.40s">release</span><span class="br rst" title="waits for the other cores" style="left:24%;width:38%;animation-delay:0.53s">waits for the other cores</span><span class="br os" title="StartOS, OS running" style="left:62%;width:38%;animation-delay:1.36s">StartOS, OS running</span></div></div><div class="ln"><b>CPU1</b><div class="trk2"><span class="br x" title="" style="left:22%;width:40%;animation-delay:0.48s"></span><span class="br k1" title="init RAM1" style="left:24%;width:32%;animation-delay:0.53s">init RAM1</span></div></div><div class="ln"><b>CPU2</b><div class="trk2"><span class="br x" title="" style="left:22%;width:40%;animation-delay:0.48s"></span><span class="br k2" title="init RAM2" style="left:24%;width:35%;animation-delay:0.53s">init RAM2</span></div></div></div>
     <div class="ax2"><span></span><span><span>reset</span><span>time</span><span>application running</span></span></div>
     <div class="out">
       <p class="res" id="res" data-live>If the OS requires the other cores to stay in reset until it starts, this order fails: CPU1 and CPU2 run before StartOS.</p>
@@ -472,7 +477,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
         </ol>
       </div>
       <div>
-        <div class="mx" id="mx" aria-hidden="true"></div>
+        <div class="mx" id="mx" aria-hidden="true"><div class="hd"></div><div class="hd">High</div><div class="hd">Medium</div><div class="hd">Low</div><div class="hd">Very low</div><div class="rh">Severe</div><div class="c" id="m00" style="background:#e5383b;color:#fff">5</div><div class="c" id="m01" style="background:#ef9a92">4</div><div class="c" id="m02" style="background:#f6c9c3">3</div><div class="c" id="m03" style="background:#c9d9ec">2</div><div class="rh">Major</div><div class="c" id="m10" style="background:#ef9a92">4</div><div class="c" id="m11" style="background:#f6c9c3">3</div><div class="c" id="m12" style="background:#c9d9ec">2</div><div class="c" id="m13" style="background:#dfe8f3">1</div><div class="rh">Moderate</div><div class="c" id="m20" style="background:#f6c9c3">3</div><div class="c" id="m21" style="background:#c9d9ec">2</div><div class="c" id="m22" style="background:#c9d9ec">2</div><div class="c" id="m23" style="background:#dfe8f3">1</div><div class="rh">Negligible</div><div class="c" id="m30" style="background:#dfe8f3">1</div><div class="c" id="m31" style="background:#dfe8f3">1</div><div class="c" id="m32" style="background:#dfe8f3">1</div><div class="c" id="m33" style="background:#dfe8f3">1</div></div>
         <p style="margin:14px 0 0">Risk value <span id="rv" data-live>3</span> <span id="rt" data-live style="color:var(--mute)">· impact major, feasibility medium</span></p>
         <p class="note">Matrix in the style of ISO/SAE 21434 Annex H. A generic example, not taken from any customer programme.</p>
       </div>
@@ -506,7 +511,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
   <div class="in">
     <h2>Regulations I turn into requirements</h2>
     <p class="lede">For powertrain control products I read each market's rules for relevance, turn what applies into requirements a project team can implement, and work them through with the central security team and legal.</p>
-    <div class="rg" id="rg"></div>
+    <div class="rg" id="rg"><div><b>UNECE R155</b><span><em>EU, Japan, Korea and more</em>Cybersecurity management system for vehicle type approval</span></div><div><b>UNECE R156</b><span><em>EU, Japan, Korea and more</em>Software update management system</span></div><div><b>ISO/SAE 21434</b><span><em>Process standard</em>Cybersecurity engineering across the vehicle lifecycle</span></div><div><b>ISO 26262</b><span><em>Process standard</em>Functional safety; my memory and security software ships at ASIL D</span></div><div><b>AIS 189 / AIS 190</b><span><em>India</em>India’s counterparts to R155 and R156</span></div><div><b>GB 44495 / GB 44496</b><span><em>China</em>Vehicle cybersecurity and software update requirements</span></div><div><b>UK PSTI</b><span><em>United Kingdom</em>Security requirements for connectable products</span></div><div><b>EU AI Act, CRA</b><span><em>European Union</em>Assessed for connected vehicle categories M and N, down to feature requirements</span></div></div>
     <p class="ev"><b>Evidence behind it</b><span>MISRA C:2012 with deviation records, Axivion static analysis, Cantata unit tests with MC/DC coverage, and ASPICE SWE.2 and SWE.3 work products on three programmes.</span></p>
     <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
   </div>
@@ -558,7 +563,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
             <p class="note">Found by reading Ghidra's open-source processor specification and checking it against the open TriCore assembler.</p>
           </div>
           <div>
-            <div class="ops" id="ops"></div>
+            <div class="ops" id="ops"><code>CRCN</code><code>SHUFFLE</code><code>POPCNT.W</code><code>CRC32L.W</code><code>CRC32.B</code><code>FTOHP</code><code>HPTOF</code><code class="part">CRC32</code></div>
             <div class="lg"><span><i class="miss"></i>not in Ghidra 12.3</span><span><i class="part"></i>decodes, no real semantics</span></div>
           </div>
         </div>
@@ -818,7 +823,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
       <a href="https://www.linkedin.com/in/sanjanachannakrishna">LinkedIn</a>
     </div>
     <div class="hash">sha256 <b data-h>…</b><i data-ok></i></div>
-    <footer>Every section on this page was hashed in your browser with SHA-256 when it loaded. Change a word in the source and its digest changes.<br>© 2026 Sanjana Channakrishna. All rights reserved.</footer>
+    <footer><span class="hn">Every section on this page was hashed in your browser with SHA-256 when it loaded. Change a word in the source and its digest changes.<br></span>© 2026 Sanjana Channakrishna. All rights reserved.</footer>
   </div>
 </section>
 
@@ -826,6 +831,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
 </main>
 
 <script>
+document.documentElement.classList.add('js');
 {
 const live=document.getElementById('live');
 const say=m=>{live.textContent='';setTimeout(()=>{live.textContent=m;},60);};
@@ -845,27 +851,18 @@ const B=[
  ['per',380,278,140,70,'MCAN, QSPI, ADC','peripherals']
 ];
 const cx={};
-document.getElementById('blocks').innerHTML=B.map(([id,x,y,w,h,t,s])=>{
-  cx[id]=[x+w/2,y+h/2];
-  const ty=s?y+h/2-3:y+h/2+5;
-  return `<g class="blk" id="b-${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><text x="${x+10}" y="${ty}">${t}</text>${s?`<text class="s" x="${x+10}" y="${ty+16}">${s}</text>`:''}</g>`;
-}).join('');
-let p='';
-for(let i=0;i<14;i++){const x=60+i*36;p+=`<line x1="${x}" y1="8" x2="${x}" y2="20"/><line x1="${x}" y1="400" x2="${x}" y2="412"/>`;}
-for(let i=0;i<10;i++){const y=50+i*35;p+=`<line x1="8" y1="${y}" x2="20" y2="${y}"/><line x1="580" y1="${y}" x2="592" y2="${y}"/>`;}
-document.getElementById('pins').innerHTML=p;
+B.forEach(([id,x,y,w,h])=>{cx[id]=[x+w/2,y+h/2];});
 
 const S=[
- [['rom','cpu0'],'Power-on reset. The boot firmware in ROM (SSW) runs on CPU0; CPU1 and CPU2 stay halted.'],
- [['df'],'SSW reads the Boot Mode Headers in the DFLASH configuration sectors to find a valid start address.'],
- [['hsm','pf0'],'The HSM starts first and checks the application with a CMAC against a stored reference, using a key that never leaves it. The full signature was checked once, when the image was flashed.'],
- [['hsm','pf1'],'Anti-rollback: the image version must not be older than the stored minimum, on both the flashing and the update path.'],
- [['cpu0','lmu'],'CPU0 runs startup code: stacks, context save areas and RAM initialisation, then C init.'],
- [['cpu1','cpu2'],'CPU0 releases CPU1 and CPU2; each core initialises its own memory partitions.'],
- [['df','lmu'],'AUTOSAR comes up. NvM restores persisted data from emulated EEPROM in DFLASH. The ECU is now running trusted code with its own memory.']
+ [['rom','cpu0']],
+ [['df']],
+ [['hsm','pf0']],
+ [['hsm','pf1']],
+ [['cpu0','lmu']],
+ [['cpu1','cpu2']],
+ [['df','lmu']]
 ];
 const ol=document.getElementById('steps');
-ol.innerHTML=S.map((s,i)=>`<li><span class="n">${i+1}</span><span>${s[1]}</span></li>`).join('');
 const lis=[...ol.children], tr=document.getElementById('trace');
 let k=-1, timer=null;
 function show(n){
@@ -1047,12 +1044,8 @@ frame(FS.ok[0]);
 var ioF=seen($f('bkA'),.4,()=>fplay('ok'));
 
 /* ---------- TARA matrix ---------- */
-const imp=['Severe','Major','Moderate','Negligible'], fea=['High','Medium','Low','Very low'];
+const fea=['High','Medium','Low','Very low'];
 const M=[[5,4,3,2],[4,3,2,1],[3,2,2,1],[1,1,1,1]];
-const shade=v=>['#dfe8f3','#c9d9ec','#f6c9c3','#ef9a92','#e5383b'][v-1];
-const mx=document.getElementById('mx');
-mx.innerHTML='<div class="hd"></div>'+fea.map(f=>`<div class="hd">${f}</div>`).join('')+
- imp.map((r,ri)=>`<div class="rh">${r}</div>`+M[ri].map((v,ci)=>`<div class="c" id="m${ri}${ci}" style="background:${shade(v)}${v===5?';color:#fff':''}">${v}</div>`).join('')).join('');
 const dot=document.createElement('span');dot.className='dot';
 const trw=document.getElementById('trw'), tb=document.getElementById('tb'), ta=document.getElementById('ta');
 function tset(after){
@@ -1067,20 +1060,7 @@ const tsay=()=>say('Risk value '+document.getElementById('rv').textContent+' '+d
 tb.onclick=()=>{tset(false);tsay();};ta.onclick=()=>{tset(true);tsay();};tset(false);
 
 /* ---------- Ghidra TC3xx gap ---------- */
-document.getElementById('ops').innerHTML=['CRCN','SHUFFLE','POPCNT.W','CRC32L.W','CRC32.B','FTOHP','HPTOF'].map(o=>`<code>${o}</code>`).join('')+'<code class="part">CRC32</code>';
 
-/* ---------- regulations ---------- */
-const G=[
- ['UNECE R155','Cybersecurity management system for vehicle type approval','EU, Japan, Korea and more'],
- ['UNECE R156','Software update management system','EU, Japan, Korea and more'],
- ['ISO/SAE 21434','Cybersecurity engineering across the vehicle lifecycle','Process standard'],
- ['ISO 26262','Functional safety; my memory and security software ships at ASIL D','Process standard'],
- ['AIS 189 / AIS 190','India\u2019s counterparts to R155 and R156','India'],
- ['GB 44495 / GB 44496','Vehicle cybersecurity and software update requirements','China'],
- ['UK PSTI','Security requirements for connectable products','United Kingdom'],
- ['EU AI Act, CRA','Assessed for connected vehicle categories M and N, down to feature requirements','European Union']
-];
-document.getElementById('rg').innerHTML=G.map(([a,b,c])=>`<div><b>${a}</b><span><em>${c}</em>${b}</span></div>`).join('');
 
 /* ---------- career deck ---------- */
 const cds=[...document.querySelectorAll('#deck .cd')];
