@@ -15,9 +15,10 @@ Live: https://tentensa.github.io/sanjanachannakrishna.github.io/
 - Public projects: ECUForge, MapProof, Transmission Visuals
 
 ## Built with
-One self-contained index.html: plain HTML, CSS and JavaScript, no framework, no build step.
+One index.html: plain HTML, CSS and JavaScript, no framework, no build step, no third-party requests.
 Each section is hashed with SHA-256 in the browser when the page loads.
 
 All examples are generic and drawn for illustration. No employer, customer or supplier material is included.
 
 © 2026 Sanjana Channakrishna. All rights reserved.
+The IBM Plex fonts in fonts/ are © IBM Corp. under the SIL Open Font License 1.1 (fonts/OFL.txt).
