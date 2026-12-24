@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NiN37JKQU3VQTWth5ZhK/Yjwadh40NYux8X5tM1P5a4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ELYruY9cCL4pIIyV8xphs7tVPgyk6oSo3ZMhjWDejDg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sanjana Channakrishna</title>
 <link rel="canonical" href="https://tentensa.github.io/sanjanachannakrishna.github.io/">
@@ -988,7 +988,7 @@ function mode(k){
 let sAuto=0;
 mp.onclick=()=>{clearTimeout(sAuto);ioS.disconnect();mode('par');say(MODES.par.res);};ms.onclick=()=>{clearTimeout(sAuto);ioS.disconnect();mode('ser');say(MODES.ser.res);};
 var ioS=seen(lanes,.4,()=>{mode('par');if(!reduce)sAuto=setTimeout(()=>mode('ser'),4200);});
-mode('par');
+/* first render comes from the ResizeObserver below, after layout, so load does not force a reflow */
 let lw0=0;const roS=new ResizeObserver(()=>{const w=lanes.clientWidth;if(Math.abs(w-lw0)>40){lw0=w;mode(curMode);}});roS.observe(lanes);
 
 
