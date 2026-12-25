@@ -18,6 +18,11 @@ Live: https://tentensa.github.io/sanjanachannakrishna.github.io/
 One index.html: plain HTML, CSS and JavaScript, no framework, no build step, no third-party requests.
 Each section is hashed with SHA-256 in the browser when the page loads.
 
+- Content Security Policy: the inline script runs only by its SHA-256 hash; fonts and images load from this site only.
+- Readable without JavaScript: the diagrams, matrix and regulations are plain HTML, and the demos add motion on top.
+- Accessible: no axe-core violations in light or dark mode, 44 px touch targets, reduced-motion respected.
+- Prints to a clean A4 document with every demo in its finished state.
+
 All examples are generic and drawn for illustration. No employer, customer or supplier material is included.
 
 © 2026 Sanjana Channakrishna. All rights reserved.
