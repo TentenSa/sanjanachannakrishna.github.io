@@ -463,8 +463,8 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
         <path id="trace" d="" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="6 6" opacity="0"/>
       </svg>
       <div class="ctl">
-        <button class="solid" id="play">Run secure boot</button>
-        <button id="stepb">Step</button>
+        <button type="button" class="solid" id="play">Run secure boot</button>
+        <button type="button" id="stepb">Step</button>
       </div>
       <ol class="steps" id="steps"><li><span class="n">1</span><span>Power-on reset. The boot firmware in ROM (SSW) runs on CPU0; CPU1 and CPU2 stay halted.</span></li><li><span class="n">2</span><span>SSW reads the Boot Mode Headers in the DFLASH configuration sectors to find a valid start address.</span></li><li><span class="n">3</span><span>The HSM starts first and checks the application with a CMAC against a stored reference, using a key that never leaves it. The full signature was checked once, when the image was flashed.</span></li><li><span class="n">4</span><span>Anti-rollback: the image version must not be older than the stored minimum, on both the flashing and the update path.</span></li><li><span class="n">5</span><span>CPU0 runs startup code: stacks, context save areas and RAM initialisation, then C init.</span></li><li><span class="n">6</span><span>CPU0 releases CPU1 and CPU2; each core initialises its own memory partitions.</span></li><li><span class="n">7</span><span>AUTOSAR comes up. NvM restores persisted data from emulated EEPROM in DFLASH. The ECU is now running trusted code with its own memory.</span></li></ol>
     </div>
@@ -497,7 +497,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
       <div>
         <div class="big">691</div>
         <p>memory sections, 161 KB in total, that a GHS to HighTec GCC toolchain migration placed in the wrong memory. I fixed the routing rules rather than moving sections one by one: code to program flash, per-core data to each core's scratchpad, shared buffers to LMU.</p>
-        <div class="ctl"><button class="solid" id="link">Run the linker</button><button id="unlink">Reset</button></div>
+        <div class="ctl"><button type="button" class="solid" id="link">Run the linker</button><button type="button" id="unlink">Reset</button></div>
         <div id="lstat" data-live>691 sections in .unspecified</div>
       </div>
       <div>
@@ -514,8 +514,8 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
     <h2>Start-up order is a design decision</h2>
     <p class="lede">On a multicore AURIX, two contracts have to agree: when the OS allows the other cores to start, and the order RAM is initialised in. Some AUTOSAR OS configurations require the other cores to stay in reset until core 0 has started the OS. If the start-up code releases them earlier, the ECU does not start. This is how I resolve it.</p>
     <div class="sw">
-      <button id="m-par" aria-pressed="true">Parallel RAM init</button>
-      <button id="m-ser" aria-pressed="false">Core-0 serialised: my approach</button>
+      <button type="button" id="m-par" aria-pressed="true">Parallel RAM init</button>
+      <button type="button" id="m-ser" aria-pressed="false">Core-0 serialised: my approach</button>
     </div>
     <div class="lanes" id="lanes" data-live><div class="ln"><b>CPU0</b><div class="trk2"><span class="br k0" title="init RAM0" style="left:0%;width:18%;animation-delay:0.00s">init RAM0</span><span class="br f" title="release" style="left:18%;width:6%;animation-delay:0.40s">release</span><span class="br rst" title="waits for the other cores" style="left:24%;width:38%;animation-delay:0.53s">waits for the other cores</span><span class="br os" title="StartOS, OS running" style="left:62%;width:38%;animation-delay:1.36s">StartOS, OS running</span></div></div><div class="ln"><b>CPU1</b><div class="trk2"><span class="br x" title="" style="left:22%;width:40%;animation-delay:0.48s"></span><span class="br k1" title="init RAM1" style="left:24%;width:32%;animation-delay:0.53s">init RAM1</span></div></div><div class="ln"><b>CPU2</b><div class="trk2"><span class="br x" title="" style="left:22%;width:40%;animation-delay:0.48s"></span><span class="br k2" title="init RAM2" style="left:24%;width:35%;animation-delay:0.53s">init RAM2</span></div></div></div>
     <div class="ax2"><span></span><span><span>reset</span><span>time</span><span>application running</span></span></div>
@@ -539,9 +539,9 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
     <div class="fw">
       <div>
         <div class="sc">
-          <button id="f-ok" aria-pressed="true">Normal update</button>
-          <button id="f-cut" aria-pressed="false">Power lost mid-write</button>
-          <button id="f-old" aria-pressed="false">Older image offered</button>
+          <button type="button" id="f-ok" aria-pressed="true">Normal update</button>
+          <button type="button" id="f-cut" aria-pressed="false">Power lost mid-write</button>
+          <button type="button" id="f-old" aria-pressed="false">Older image offered</button>
         </div>
         <div class="banks" data-live>
           <div class="bk" id="bkA"><h3>Bank A <small id="sA"></small></h3><div class="fl" id="flA"><i></i><span></span></div><div class="mk">validity marker <b id="mA"></b></div></div>
@@ -603,8 +603,8 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
     <div class="tr" id="trw">
       <div>
         <div class="tg">
-          <button id="tb" aria-pressed="true">Before treatment</button>
-          <button id="ta" aria-pressed="false">After treatment</button>
+          <button type="button" id="tb" aria-pressed="true">Before treatment</button>
+          <button type="button" id="ta" aria-pressed="false">After treatment</button>
         </div>
         <ol class="path">
           <li><b>Asset</b><small>Application image in program flash, integrity and authenticity</small></li>
@@ -697,7 +697,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
     <p class="lede">Each step widened the scope: from shipping features on one ECU, to the safety and security architecture behind them, to memory architecture and security sign-off across a portfolio of OEM programmes. All at Robert Bosch Global Software Technologies, Bengaluru. Open any card.</p>
     <div class="deck" id="deck">
       <article class="cd open">
-        <h3 class="cdh"><button class="hd" aria-expanded="true" aria-controls="b0" id="h0">
+        <h3 class="cdh"><button type="button" class="hd" aria-expanded="true" aria-controls="b0" id="h0">
           <span><span class="when">Now · 2025 to present</span><span class="ttl">Lead Software Engineer and ISO/SAE 21434 Project Security Manager</span></span>
           <span class="sc2"><small>Scope: portfolio and regulation</small><span class="bar"><i style="width:100%"></i></span></span>
           <span class="chev" aria-hidden="true">+</span>
@@ -726,7 +726,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
         </div>
       </article>
       <article class="cd">
-        <h3 class="cdh"><button class="hd" aria-expanded="false" aria-controls="b1" id="h1">
+        <h3 class="cdh"><button type="button" class="hd" aria-expanded="false" aria-controls="b1" id="h1">
           <span><span class="when">2023 to 2024 · 13 months in Budapest</span><span class="ttl">Product cybersecurity expert, on site</span></span>
           <span class="sc2"><small>Scope: business unit security</small><span class="bar"><i style="width:75%"></i></span></span>
           <span class="chev" aria-hidden="true">+</span>
@@ -740,7 +740,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
         </div>
       </article>
       <article class="cd">
-        <h3 class="cdh"><button class="hd" aria-expanded="false" aria-controls="b2" id="h2">
+        <h3 class="cdh"><button type="button" class="hd" aria-expanded="false" aria-controls="b2" id="h2">
           <span><span class="when">2021 to 2024</span><span class="ttl">Senior Software Engineer</span></span>
           <span class="sc2"><small>Scope: safety and security architecture</small><span class="bar"><i style="width:50%"></i></span></span>
           <span class="chev" aria-hidden="true">+</span>
@@ -755,7 +755,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
         </div>
       </article>
       <article class="cd">
-        <h3 class="cdh"><button class="hd" aria-expanded="false" aria-controls="b3" id="h3">
+        <h3 class="cdh"><button type="button" class="hd" aria-expanded="false" aria-controls="b3" id="h3">
           <span><span class="when">2018 to 2021</span><span class="ttl">Associate Software Engineer</span></span>
           <span class="sc2"><small>Scope: features on one ECU</small><span class="bar"><i style="width:25%"></i></span></span>
           <span class="chev" aria-hidden="true">+</span>
@@ -775,7 +775,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
 <section id="off" class="band" data-measure>
   <div class="in">
     <h2>Off the clock</h2>
-    <div class="offh"><p class="lede">The things that keep me running outside work. Hover or tap a card.</p><button id="dpz" class="pz" aria-pressed="false">Pause cards</button></div>
+    <div class="offh"><p class="lede">The things that keep me running outside work. Hover or tap a card.</p><button type="button" id="dpz" class="pz" aria-pressed="false">Pause cards</button></div>
     <div class="desk" id="desk">
       <article class="tk sk travel" data-ref="U1"><h3>Travel</h3><p>New countries, and always planning the next one</p><div class="stamps"><span style="--d:0.00s">Thailand</span><span style="--d:0.07s">Germany</span><span style="--d:0.14s">Switzerland</span><span style="--d:0.21s">Hungary</span><span style="--d:0.28s">Poland</span><span style="--d:0.35s">France</span><span style="--d:0.42s">Luxembourg</span><span style="--d:0.49s">Belgium</span><span style="--d:0.56s">Spain</span><span style="--d:0.63s">Italy</span><span style="--d:0.70s">Croatia</span><span style="--d:0.77s">Netherlands</span><span style="--d:0.84s">Sweden</span><span style="--d:0.91s">Norway</span><span style="--d:0.98s">Denmark</span><span style="--d:1.05s">UAE</span><span style="--d:1.12s">India</span><span style="--d:1.19s">Romania</span><span style="--d:1.26s">Serbia</span><span style="--d:1.33s">Slovakia</span><span style="--d:1.40s">Slovenia</span><span style="--d:1.47s">Austria</span><span style="--d:1.54s">Vatican City</span><span style="--d:1.61s">Czech Republic</span></div></article>
       <article class="tk sk read" data-ref="U2"><h3>Books</h3><p>Dostoevsky, Kafka, Murakami, C. S. Lewis, Harry Potter rereads, and manga on the side</p><div class="books" aria-hidden="true"><span>Dostoevsky</span><span>Kafka</span><span>Murakami</span><span>C. S. Lewis</span><span>Harry Potter</span><span>Fiction</span></div></article>
