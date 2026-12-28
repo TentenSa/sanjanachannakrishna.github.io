@@ -1,5 +1,7 @@
 # Sanjana Channakrishna
 
+[![Checks](https://github.com/TentenSa/sanjanachannakrishna.github.io/actions/workflows/checks.yml/badge.svg)](https://github.com/TentenSa/sanjanachannakrishna.github.io/actions/workflows/checks.yml)
+
 ![Portfolio home page: the secure boot sequence on an AURIX TC3xx diagram, paused at the anti-rollback check](screenshot.png)
 
 Portfolio page: embedded memory architecture and automotive cybersecurity on Infineon AURIX TC3xx.
