@@ -35,7 +35,7 @@ for (const name of only) {
       await page.click('#link');
       await page.waitForFunction(() => document.getElementById('lstat').textContent.startsWith('691 of 691'), null, { timeout: 12000 });
     });
-    for (const id of ['#play', '#m-ser', '#m-par', '#f-cut', '#f-old', '#f-ok', '#ta', '#tb', '#h1', '#h2', '#h3', '#dpz', '#dpz']) {
+    for (const id of ['#play', '#m-ser', '#m-par', '#f-cut', '#f-old', '#f-ok', '#f-re', '#ta', '#tb', '#h1', '#h2', '#h3', '#dpz', '#dpz', '#thm', '#thm']) {
       await check('click ' + id, async () => { await page.click(id, { timeout: 3000 }); await page.waitForTimeout(400); });
     }
     await check('no horizontal scroll', async () => {
