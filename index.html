@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wsmnxD6kqdZZ/V2wQ85d92sMux2lvh7NN1y5/Y5SS5c=' 'sha256-uToanwdIMa9bFDmcaJB+FyrI85/4uDqZMM9XS2uavX0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wsmnxD6kqdZZ/V2wQ85d92sMux2lvh7NN1y5/Y5SS5c=' 'sha256-zJ9IC681exUziHBvPiQ2FBJ6DKFASSOo9qNQKAcqBY4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sanjana Channakrishna</title>
 <link rel="canonical" href="https://tentensa.github.io/sanjanachannakrishna.github.io/">
@@ -154,6 +154,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 .blk.done rect{fill:rgba(255,255,255,.16)}
 .blk.on rect{fill:var(--red);stroke:#fff}
 .blk.on .s{fill:#fff}
+.sc .re{margin-left:auto}
 .ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .ctl button{color:#fff}
 .steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:14.5px}
@@ -553,6 +554,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
           <button type="button" id="f-ok" aria-pressed="true">Normal update</button>
           <button type="button" id="f-cut" aria-pressed="false">Power lost mid-write</button>
           <button type="button" id="f-old" aria-pressed="false">Older image offered</button>
+          <button type="button" id="f-re" class="re">Replay</button>
         </div>
         <div class="banks" data-live>
           <div class="bk" id="bkA"><h3>Bank A <small id="sA"></small></h3><div class="fl" id="flA"><i></i><span></span></div><div class="mk">validity marker <b id="mA"></b></div></div>
@@ -856,6 +858,7 @@ function show(n){
   document.querySelectorAll('.blk').forEach(g=>g.classList.remove('on','done'));
   for(let i=0;i<=n;i++)S[i][0].forEach(id=>document.getElementById('b-'+id).classList.add(i===n?'on':'done'));
   S[n][0].forEach(id=>{const g=document.getElementById('b-'+id);g.classList.remove('done');g.classList.add('on');});
+  document.getElementById('play').textContent=n===S.length-1?'Replay secure boot':'Run secure boot';
   lis.forEach((l,i)=>{l.className=i<n?'done':i===n?'on':'';i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current');});
   const pts=S[n][0].map(id=>cx[id]);
   if(pts.length>1){tr.setAttribute('d','M'+pts.map(q=>q.join(' ')).join(' L'));tr.setAttribute('opacity','1');}
@@ -1044,6 +1047,7 @@ function fplay(k,user){fk=k;
   L.forEach((F,i)=>ft.push(setTimeout(()=>{frame(F);if(user&&i===L.length-1)say(F.msg);},i*1300)));
 }
 ['ok','cut','old'].forEach(n=>$f('f-'+n).onclick=()=>{ioF.disconnect();fplay(n,1);});
+$f('f-re').onclick=()=>{ioF.disconnect();fplay(fk,1);};
 frame(FS.ok[0]);
 var ioF=seen($f('bkA'),.4,()=>fplay('ok'));
 
