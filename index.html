@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZM9vhaTEMVJB9/Q+7wyHZ3i1nMTvHV7MdAn4/XQ65UE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wsmnxD6kqdZZ/V2wQ85d92sMux2lvh7NN1y5/Y5SS5c=' 'sha256-uToanwdIMa9bFDmcaJB+FyrI85/4uDqZMM9XS2uavX0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sanjana Channakrishna</title>
 <link rel="canonical" href="https://tentensa.github.io/sanjanachannakrishna.github.io/">
@@ -129,6 +129,13 @@ nav .scroll a:focus-visible{outline-offset:-3px}
 nav .scroll a{flex:none;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;padding:0 10px;border-radius:6px;opacity:.85}
 nav .scroll a:hover{background:rgba(255,255,255,.1);opacity:1}
 nav .scroll.nfade{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+nav .thm{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:6px;background:none;color:#fff;cursor:pointer;opacity:.85}
+nav .thm:hover{background:rgba(255,255,255,.1);opacity:1}
+nav .thm svg{width:20px;height:20px;flex:none}
+nav .thm .moon{display:none}
+:root[data-theme=dark] nav .thm .moon{display:inline}:root[data-theme=dark] nav .thm .sun{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .thm .moon{display:inline}:root:not([data-theme=light]) nav .thm .sun{display:none}}
+html:not(.js) nav .thm{display:none}
 nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 @media(max-width:760px){nav .meas{display:none}}
 #boot{background:radial-gradient(circle at 70% 30%,#1a4a86,transparent 60%),var(--bp);color:#fff;
@@ -430,6 +437,7 @@ nav .meas{font:13px 'IBM Plex Mono',monospace;white-space:nowrap;opacity:.9}
 #contact .hash,#contact .hash b{color:rgba(255,255,255,.85)}
 footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top:48px}
 </style>
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -440,6 +448,7 @@ footer{font:13px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7);margin-top
     <a href="#boot">Boot</a><a href="#own">At a glance</a><a href="#linker">Linker</a><a href="#startup">Start-up</a><a href="#fota">Update</a><a href="#recent">Recent</a><a href="#tara">TARA</a><a href="#regs">Regulations</a><a href="#builds">Public builds</a><a href="#log">Career</a><a href="#off">Off the clock</a><a href="#contact">Contact</a>
   </div>
   <span class="meas" id="meas">measuring page…</span>
+  <button type="button" class="thm" id="thm" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" class="sun"/><g class="sun" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
 </div></nav>
 <main id="main">
 
@@ -947,6 +956,11 @@ const roC=new ResizeObserver(()=>{lay();draw(prog);});roC.observe(cv);
 const recol=()=>{cols();draw(prog);};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recol);
 new MutationObserver(recol).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const thm=document.getElementById('thm'), dk=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':dk.matches;};
+const thmLabel=()=>thm.setAttribute('aria-label',isDark()?'Switch to light theme':'Switch to dark theme');
+thm.addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t);}catch(e){}thmLabel();});
+dk.addEventListener('change',thmLabel);thmLabel();
 const ioL=seen(cv,.5,()=>{if(prog===0)run(1);});
 
 /* ---------- multicore start-up ---------- */
